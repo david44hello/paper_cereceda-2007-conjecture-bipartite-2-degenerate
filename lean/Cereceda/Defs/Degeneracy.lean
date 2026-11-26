@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Degeneracy.lean — the degeneracy of a graph, for Cereceda's form of
 Conjecture 1.1.
@@ -5,7 +7,9 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 
 TRUST SURFACE (in the paper): "The degeneracy of a graph is the least d for which it is d-degenerate."
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

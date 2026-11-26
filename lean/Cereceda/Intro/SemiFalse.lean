@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Intro/SemiFalse.lean — embeddings with no edge leaving the image (`Closed`, `closed_sumInl`, `closed_sumInr`),
 and two auxiliary results: no
@@ -6,10 +8,12 @@ union with any bipartite 2-degenerate graph) is not semi-false.
 Imported by Intro/ColourDense.lean.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Classes
-import Cereceda.Intro.UnionNoClass
-import Cereceda.Intro.Subdivision
-import Cereceda.Intro.Examples
+public import Cereceda.Defs.Classes
+public import Cereceda.Intro.UnionNoClass
+public import Cereceda.Intro.Subdivision
+public import Cereceda.Intro.Examples
+
+@[expose] public section
 
 namespace Cereceda
 

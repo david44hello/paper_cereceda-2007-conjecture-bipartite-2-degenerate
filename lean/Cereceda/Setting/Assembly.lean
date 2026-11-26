@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/Setting/Assembly.lean — Theorem 1.2, the class form of the conjecture, and the open-problem reductions,
 each proved from the TYPES of the statements it uses (hypotheses), so Statements.lean instantiates them.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+
+@[expose] public section
 
 namespace Cereceda
 

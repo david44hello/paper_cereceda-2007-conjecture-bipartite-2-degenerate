@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/LowerBounds.lean — Propositions 4.1 (prop:LBH) and 4.6 (prop:LB6) of the paper (short version,
 Section 4): every walk from σ⁺ to σ⁻ in R_4 is long.
@@ -14,8 +16,10 @@ The steps are lemmas of their own: `walk_no_apex_move` (no apex moves), `walk_be
 after every apex move).
 The `diam` parts take `ediam ≠ ⊤` (connectivity of R_4, from Theorem 1.2) as a hypothesis.
 -/
-import Cereceda.LB.Moves
-import Cereceda.LB.Cost
+public import Cereceda.LB.Moves
+public import Cereceda.LB.Cost
+
+@[expose] public section
 
 namespace Cereceda.LBAux
 

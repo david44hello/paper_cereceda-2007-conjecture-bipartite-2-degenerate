@@ -1,12 +1,16 @@
+module
+
 /-
 Cereceda/Setting/Sweep.lean — Lemma 2.5 (the sweep).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
-import Cereceda.Setting.Small
-import Cereceda.Setting.CaseA
-import Cereceda.Setting.CaseAPaperCounts
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.Small
+public import Cereceda.Setting.CaseA
+public import Cereceda.Setting.CaseAPaperCounts
+
+@[expose] public section
 
 namespace Cereceda
 

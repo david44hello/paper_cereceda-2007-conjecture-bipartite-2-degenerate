@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/Intro/ColourDense.lean — class (iii) of Section 1: the 2-colour-dense graphs are 3-colour-dense
 (Remark 4.9).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.ColourDense
-import Cereceda.Intro.SemiFalse
+public import Cereceda.Defs.ColourDense
+public import Cereceda.Intro.SemiFalse
+
+@[expose] public section
 
 namespace Cereceda
 

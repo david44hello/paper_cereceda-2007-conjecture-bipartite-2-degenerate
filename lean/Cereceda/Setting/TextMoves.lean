@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Setting/TextMoves.lean — six steps of the text on moves and cones: a move changes a height by `±2` at the moved vertex
 only; in Lemma 2.4 the root moves at most once, and then directly to its target colour
@@ -7,13 +9,15 @@ cone is an out-neighbour; a cone vertex other than `v_t` keeps two more colours 
 out-neighbours in the cone.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
-import Cereceda.Setting.Heights
-import Cereceda.Setting.Small
-import Cereceda.Setting.Sweep
-import Cereceda.Setting.CaseAPaperCounts
-import Cereceda.Bip.MainV40
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.Heights
+public import Cereceda.Setting.Small
+public import Cereceda.Setting.Sweep
+public import Cereceda.Setting.CaseAPaperCounts
+public import Cereceda.Bip.MainV40
+
+@[expose] public section
 
 namespace Cereceda
 

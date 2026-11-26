@@ -1,9 +1,13 @@
+module
+
 /-
 Cereceda/LB/NamedCycles.lean — the cycles named in Section 4: the 4-cycle `a v_1 v_2 v_3 a` of `H_ℓ`  and the 6-cycle `a_1 v_1 v_2 v_3 v_4 v_5 a_1` of `J_ℓ`; so neither graph is a forest.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.LB.Facts
-import Cereceda.LB.GirthJ
+public import Cereceda.LB.Facts
+public import Cereceda.LB.GirthJ
+
+@[expose] public section
 
 namespace Cereceda.NamedCycles
 

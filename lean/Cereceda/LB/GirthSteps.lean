@@ -1,9 +1,13 @@
+module
+
 /-
 Cereceda/LB/GirthSteps.lean — Section 4 steps: winding well defined, Remark 4.5 colouring, the cycles of `J_n`.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.LowerBound
-import Cereceda.LB.GirthJ
+public import Cereceda.Defs.LowerBound
+public import Cereceda.LB.GirthJ
+
+@[expose] public section
 
 namespace Cereceda
 

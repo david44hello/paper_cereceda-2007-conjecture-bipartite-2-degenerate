@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Setting/CaseA.lean — facts on the two greedy colourings of an instance (case 0 < g of Lemma 2.3).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -7,9 +9,11 @@ Setting/Misc.lean and by Setting/CaseASteps.lean: the length of a list of moves 
 colourings are proper, a vertex other than the sink is never on `3`, Claims 1 and 2 of the paper's proof
 ; `α v = 0 ↔ β v = 0` (the set `U` of the paper; `K` here).
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
-import Cereceda.Setting.Heights
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.Heights
+
+@[expose] public section
 
 namespace Cereceda
 

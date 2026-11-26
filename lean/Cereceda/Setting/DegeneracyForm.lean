@@ -1,9 +1,13 @@
+module
+
 /-
 Cereceda/Setting/DegeneracyForm.lean — degeneracy facts and the two equivalent forms of Conjecture 1.1.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Degeneracy
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Degeneracy
+
+@[expose] public section
 
 namespace Cereceda
 

@@ -1,11 +1,15 @@
+module
+
 /-
 Cereceda/Bip/TextCounts.lean — two steps of the text of Section 3: the count of colours that shows where the greedy
 choice of `μ` can fail, and the example on two vertices after Lemma 3.4.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Instance
-import Cereceda.Defs.Example2
-import Cereceda.Setting.Small
+public import Cereceda.Defs.Instance
+public import Cereceda.Defs.Example2
+public import Cereceda.Setting.Small
+
+@[expose] public section
 
 namespace Cereceda
 

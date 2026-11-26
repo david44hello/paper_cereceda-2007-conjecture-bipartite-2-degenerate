@@ -1,8 +1,12 @@
+module
+
 /-
 Cereceda/Intro/TextSteps.lean — a vertex of degree at most 2 can be recoloured with four colours.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

@@ -1,3 +1,5 @@
+module
+
 /-
 Bonamy, Johnson, Lignos, Patel and Paulusma, Theorems 8 and 10. The formalization uses the inclusion of chordal bipartite graphs in the semi-false class and the colour-density consequence.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -25,8 +27,10 @@ the HAL open version lirmm-00782882 (plain-text copy, txt).
 FORM: Theorem 10 exactly, and the inclusion half of Theorem 8 (weaker than "proper superclass"), for these definitions,
 on a nonempty finite vertex type.
 -/
-import Cereceda.Defs.Classes
-import Cereceda.Defs.ColourDense
+public import Cereceda.Defs.Classes
+public import Cereceda.Defs.ColourDense
+
+@[expose] public section
 
 namespace Cereceda.Cited
 

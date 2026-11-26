@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Example8.lean — the instance on 8 vertices of open problem 1 (the paper: "two moves per
 vertex are not always enough"; the paper cites [G, Remark 34.9] for this).
@@ -8,7 +10,9 @@ index, sink `s` with the list `{0,1}` and `x = 1`. Out-neighbours and lists: `u_
 `u_3`: `{u_1}`, `{0,2,3}`; `u_4`: `{u_2, u_3}`, `{0,1,2,3}`; `u_5`: `{u_4}`, `{0,1,2}`; `u_6`: `{u_4}`, `{1,2,3}`;
 `u_7`: `{u_3, u_6}`, `{0,1,2,3}`.
 -/
-import Cereceda.Defs.Instance
+public import Cereceda.Defs.Instance
+
+@[expose] public section
 
 namespace Cereceda
 

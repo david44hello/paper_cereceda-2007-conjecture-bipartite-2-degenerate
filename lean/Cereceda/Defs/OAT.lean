@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/Defs/OAT.lean — the OAT graphs of Biedl, Lubiw and Merkel [BLM21] (the paper and, in Remark 4.9,
 ): built from single vertices by disjoint unions, joins, adding a vertex u with N(u) ⊆ N(v), and
 attaching a clique to a vertex.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Classes
+public import Cereceda.Defs.Classes
+
+@[expose] public section
 
 namespace Cereceda
 

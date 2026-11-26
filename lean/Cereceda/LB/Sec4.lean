@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/Sec4.lean — assembly of the Section 4 statements about H_n and J_n, Remark 4.5 and Proposition 1.3
 of the paper (short version).
@@ -6,10 +8,12 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 Connectivity of R_4 comes from Theorem 1.2 (thm_1_2 in Statements); here it enters as the hypothesis `h12` of exactly
 thm_1_2's type (`Thm12`), so this file does not import Statements.
 -/
-import Cereceda.LB.LowerBounds
-import Cereceda.LB.Planar
-import Cereceda.LB.GirthJ
-import Cereceda.LB.Facts
+public import Cereceda.LB.LowerBounds
+public import Cereceda.LB.Planar
+public import Cereceda.LB.GirthJ
+public import Cereceda.LB.Facts
+
+@[expose] public section
 
 namespace Cereceda.Sec4Aux
 

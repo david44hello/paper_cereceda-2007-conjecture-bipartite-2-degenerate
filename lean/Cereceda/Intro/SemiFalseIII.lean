@@ -1,13 +1,17 @@
+module
+
 /-
 Cereceda/Intro/SemiFalseIII.lean — semi-false graphs, bipartite distance-hereditary graphs and bipartite OAT graphs lie
 in class (iii), the 3-colour-dense graphs (the paper and, in Remark 4.9), from the cited
 [BJLPP14, Thms. 8 and 10] and the paper's "the 2-colour-dense graphs, which are also 3-colour-dense".
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Cited.BJLPP14
-import Cereceda.Intro.ColourDense
-import Cereceda.Intro.DistanceHereditary
-import Cereceda.Intro.OAT
+public import Cereceda.Cited.BJLPP14
+public import Cereceda.Intro.ColourDense
+public import Cereceda.Intro.DistanceHereditary
+public import Cereceda.Intro.OAT
+
+@[expose] public section
 
 namespace Cereceda
 

@@ -1,21 +1,25 @@
+module
+
 /- Independent statements for comparison. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
-import Cereceda.Defs.Bipartite
-import Cereceda.Defs.LowerBound
-import Cereceda.Defs.Intro
-import Cereceda.Cited.Cer07
-import Cereceda.Defs.Example8
-import Cereceda.Defs.Triangle
-import Cereceda.Defs.Classes
-import Cereceda.Defs.ColourDense
-import Cereceda.Defs.OAT
-import Cereceda.Cited.BJLPP14
-import Cereceda.Cited.BH22
-import Cereceda.Defs.Minor
-import Cereceda.Defs.Degeneracy
-import Cereceda.Defs.PathClique
-import Cereceda.Defs.Example2
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+public import Cereceda.Defs.Bipartite
+public import Cereceda.Defs.LowerBound
+public import Cereceda.Defs.Intro
+public import Cereceda.Cited.Cer07
+public import Cereceda.Defs.Example8
+public import Cereceda.Defs.Triangle
+public import Cereceda.Defs.Classes
+public import Cereceda.Defs.ColourDense
+public import Cereceda.Defs.OAT
+public import Cereceda.Cited.BJLPP14
+public import Cereceda.Cited.BH22
+public import Cereceda.Defs.Minor
+public import Cereceda.Defs.Degeneracy
+public import Cereceda.Defs.PathClique
+public import Cereceda.Defs.Example2
+
+@[expose] public section
 
 namespace Cereceda
 

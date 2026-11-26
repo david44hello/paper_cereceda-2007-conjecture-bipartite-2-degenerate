@@ -1,8 +1,12 @@
+module
+
 /-
 Cereceda/Defs/Classes.lean — two graph classes of the paper: semi-false graphs (`IsSemiFalse`, Remark 4.9; they lie in class (iii)) and distance-hereditary graphs (`IsDistanceHereditary`, Section 1).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Intro
+public import Cereceda.Defs.Intro
+
+@[expose] public section
 
 namespace Cereceda
 

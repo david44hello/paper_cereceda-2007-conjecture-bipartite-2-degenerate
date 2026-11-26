@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Bipartite.lean — the words of Section 3: patterns and kinds of vertices (fixed, leaver, joiner), the colouring `μ` of Definition 3.7 (`IsGreedyMu`), and two kinds of vertices (low swappers, high movers) used by the
 proofs in Bip/Basic.lean and Bip/SidesFacts.lean.
@@ -7,7 +9,9 @@ TRUST SURFACE: read against Section 3. Low swappers and high movers are not
 definitions of the paper: they are words of the Lean proofs only.
 The pattern of `v` is `(α v, β v)`; all predicates take `α β` explicitly.
 -/
-import Cereceda.Defs.Instance
+public import Cereceda.Defs.Instance
+
+@[expose] public section
 
 namespace Cereceda
 

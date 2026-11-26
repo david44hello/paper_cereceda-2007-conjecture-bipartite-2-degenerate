@@ -1,8 +1,12 @@
+module
+
 /-
 Cereceda/Setting/ZeroFull.lean — in a greedy colouring of an instance with `0 < g`, the colour `0` is full.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Instance
+public import Cereceda.Defs.Instance
+
+@[expose] public section
 
 namespace Cereceda
 

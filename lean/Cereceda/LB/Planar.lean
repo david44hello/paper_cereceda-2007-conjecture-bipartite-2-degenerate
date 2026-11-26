@@ -1,4 +1,8 @@
-import Cereceda.Defs.LowerBound
+module
+
+public import Cereceda.Defs.LowerBound
+
+@[expose] public section
 
 /-!
 Cereceda/LB/Planar.lean — `H_n` has a straight-line planar drawing (paper Section 4).

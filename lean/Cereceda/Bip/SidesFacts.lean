@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/SidesFacts.lean — facts on greedy colourings and the sides of a bipartite instance (case g = 0) for Lemma 3.6.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -8,7 +10,9 @@ fixed on 2 is fixed (`fixed2_out_fixed`, case (a)), and a high mover (`IsHighMov
 (`high_two_has_fixed`, case (b)); each ends in a finite check over the patterns of Lemma 3.5. (For (b) the paper uses
 only the sides of the two out-neighbours; Lean splits on the side and the pattern of the vertex.)
 -/
-import Cereceda.Bip.Sides
+public import Cereceda.Bip.Sides
+
+@[expose] public section
 
 namespace Cereceda
 

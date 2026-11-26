@@ -1,3 +1,5 @@
+module
+
 /-
 Facts.lean — basic facts about the graphs H_n and J_n (paper Section 4): vertex and edge counts, the two sides,
 orders with at most two later neighbours, not 1-degenerate; and three general graph facts.
@@ -8,7 +10,9 @@ injective list `edgeOf` of the `n - 1` path edges and the `n` apex edges, whose 
 path vertex has its later neighbours among `{next path vertex, its apex}`; an apex has none. Not 1-degenerate: a
 cycle (4-cycle in `H_n`, 6-cycle in `J_n`) in which every vertex has two neighbours.
 -/
-import Cereceda.Defs.LowerBound
+public import Cereceda.Defs.LowerBound
+
+@[expose] public section
 
 namespace Cereceda.FactsAux
 

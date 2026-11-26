@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Setting/CaseASteps.lean — proof of Lemma 2.3: F is a forest; T is reached from s by child arcs.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -8,11 +10,13 @@ and the penultimate vertices of the cycle are distinct neighbours of `w` in `F` 
 "reached from `s` by child arcs" is kept: an edge to the parent of the current vertex goes back to the vertex we came
 from (F1), and an edge to a child adds one child arc. The last child arc into `v ≠ s` gives the parent of `v`.
 -/
-import Cereceda.Defs.Intro
-import Cereceda.Defs.Instance
-import Cereceda.Setting.Small
-import Cereceda.Setting.CaseA
-import Cereceda.Setting.Misc
+public import Cereceda.Defs.Intro
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.Small
+public import Cereceda.Setting.CaseA
+public import Cereceda.Setting.Misc
+
+@[expose] public section
 
 namespace Cereceda
 

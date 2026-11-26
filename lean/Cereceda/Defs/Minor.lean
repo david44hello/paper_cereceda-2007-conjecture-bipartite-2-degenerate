@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Minor.lean — graph minors by minor models (branch sets), and the four branch sets of `J_ℓ` named in
 Remark 4.8 (i).
@@ -10,7 +12,9 @@ each inducing a connected subgraph of `G`, with an edge of `G` between `B x` and
 exactly this form: "the sets... are disjoint, each induces a connected subgraph, and any two of them are joined by an
 edge".
 -/
-import Cereceda.Defs.LowerBound
+public import Cereceda.Defs.LowerBound
+
+@[expose] public section
 
 namespace Cereceda
 

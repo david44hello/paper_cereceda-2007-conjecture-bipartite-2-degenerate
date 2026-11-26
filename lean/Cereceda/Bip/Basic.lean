@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/Basic.lean — Section 3 of the paper: sequence tools, greedy facts, Lemma 3.2, the kinds of
 vertices, Lemma 3.3, Lemma 3.4 (upper middle).
@@ -7,8 +9,10 @@ Lemma 3.4 (any order of ties) is proved by one general "sweep" lemma (`Bip.isSeq
 in turn to their target colours is a sequence when every earlier neighbour's target and every later neighbour's
 current colour differ from the target of the moving vertex.
 -/
-import Cereceda.Defs.Instance
-import Cereceda.Defs.Bipartite
+public import Cereceda.Defs.Instance
+public import Cereceda.Defs.Bipartite
+
+@[expose] public section
 
 namespace Cereceda
 

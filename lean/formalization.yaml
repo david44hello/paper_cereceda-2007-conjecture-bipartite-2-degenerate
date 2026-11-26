@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: Quadratic four-colour recolouring bounds for bipartite 2-degenerate graphs
+  description: For every finite bipartite graph of degeneracy at most two on n vertices, its proper four-colourings
+    form a connected graph under single-vertex recolouring, with diameter at most 2n(n+1). The quadratic
+    order is sharp. For every n ≥ 7 there is a planar bipartite example with diameter at least (n−7)²/8.
+    For every n ≥ 33 there is a bipartite example of girth six with diameter at least (n−33)²/128. Both
+    families have degeneracy exactly two.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CO
+  - cs.DM
+  msc2020:
+  - 05C15
+  - 05C12
+sources:
+- title: The Cereceda (2007) conjecture holds for bipartite 2-degenerate graphs
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24561111
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24561111
+  relationship: formalizes
+status:
+  scope: The selected statements are Theorem 1.2 and Proposition 1.3 for four colours. Both use only the
+    three standard Lean axioms. The second lower-bound family has girth six; the first has a straight-line
+    planar drawing. The title deduction for additional palette sizes uses Cereceda’s 2007 thesis, Theorem
+    5.22. Eleven other paper statements in the full release take explicit literature or planar inputs.
+    Those deductions are outside this two-theorem comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents prepared and checked the Lean proof under the author’s direction.
+fidelity:
+  divergences: The upper bound is stated on extended diameter together with connectedness. For the planar
+    examples the proof gives a straight-line embedding. All graph sizes, colour counts and constants are
+    as in the paper.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: An independent OpenAI Codex check matched the two statements to the paper and its published Lean
+    proofs. The paper release passed a clean build, kernel replay and both standard and paranoid comparisons
+    of the full and two-theorem configurations.
+alignment:
+  namespace: Cereceda
+  statements:
+  - source: Theorem 1.2
+    lean: Cereceda.thm_1_2
+    module: RegistryChallenge
+    status: proved
+    note: Any two proper four-colourings are joined by at most 2n(n+1) single-vertex recolourings.
+  - source: Proposition 1.3
+    lean: Cereceda.prop_1_3
+    module: RegistryChallenge
+    status: proved
+    note: Two bipartite graph families of degeneracy exactly two give quadratic lower bounds for the four-colour
+      diameter.

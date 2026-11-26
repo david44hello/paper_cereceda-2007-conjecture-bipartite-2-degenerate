@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda, Theorem 5.22. The large-palette result supplies the remaining palette sizes in the title deduction and the degeneracy-one case.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -22,7 +24,9 @@ The thesis proof (txt l. 4548-4551: "every vertex vi is considered only once thi
 recolourings of other vertices are needed before it can be recoloured to β(vi)") gives at most
 `∑ (n − i + 1) = n(n+1)/2 ≤ n²` recolourings for every such `G`, so the statement is true (with `C = 1`).
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda.Cited
 

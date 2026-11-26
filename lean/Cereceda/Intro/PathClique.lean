@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Intro/PathClique.lean — the path joined to a clique on `d - 1` vertices is `d`-degenerate, and for `d = 2` it
 is the fan.
@@ -7,8 +9,10 @@ PROOF ROUTE: the order `v_1, …, v_n`, then the clique. A path vertex has its l
 vertex and the `d - 1` clique vertices (at most `d`); a clique vertex has its later neighbours among the clique
 vertices (at most `d - 1`). An order with at most `d` later neighbours gives `d`-degenerate (`degenerate_of_order`).
 -/
-import Cereceda.Defs.PathClique
-import Cereceda.LB.Facts
+public import Cereceda.Defs.PathClique
+public import Cereceda.LB.Facts
+
+@[expose] public section
 
 namespace Cereceda.PathCliqueAux
 

@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Paper/Statements.lean — one theorem per claim of the paper
 "The Cereceda (2007) conjecture holds for bipartite 2-degenerate graphs" (Dave Goel).
@@ -7,67 +9,69 @@ The edition map identifies the paper passages corresponding to the statements.
 Section 4: Lean's `n` is the paper's ℓ (the number of path vertices); the paper's `n` is the number of vertices.
 Indexing in Section 4: `Sum.inl i` is the paper's `v_{i+1}`.
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
-import Cereceda.Defs.Bipartite
-import Cereceda.Defs.LowerBound
-import Cereceda.Defs.Intro
-import Cereceda.Cited.Cer07
-import Cereceda.Bip.MainV40
-import Cereceda.Bip.Example8Three
-import Cereceda.Setting.CaseAPaper
-import Cereceda.Setting.CaseAPaperCounts
-import Cereceda.Defs.Example8
-import Cereceda.LB.Cost
-import Cereceda.Setting.Small
-import Cereceda.Setting.Assembly
-import Cereceda.Setting.Heights
-import Cereceda.Setting.Degeneracy
-import Cereceda.Setting.CaseA
-import Cereceda.Setting.Sweep
-import Cereceda.Intro.Examples
-import Cereceda.Setting.Misc
-import Cereceda.Intro.Subdivision
-import Cereceda.Intro.Classes
-import Cereceda.Intro.Connected
-import Cereceda.Setting.SweepSteps
-import Cereceda.Bip.Counts
-import Cereceda.Bip.MuV40
-import Cereceda.Bip.Example8
-import Cereceda.LB.Sec4
-import Cereceda.LB.LowerBounds
-import Cereceda.LB.PathHeight
-import Cereceda.Setting.HeightExtend
-import Cereceda.Defs.Triangle
-import Cereceda.Defs.Classes
-import Cereceda.Bip.Triangle
-import Cereceda.Intro.SemiFalse
-import Cereceda.Intro.DistanceHereditary
-import Cereceda.Defs.ColourDense
-import Cereceda.Defs.OAT
-import Cereceda.Cited.BJLPP14
-import Cereceda.Cited.BH22
-import Cereceda.Intro.ColourDense
-import Cereceda.Intro.OAT
-import Cereceda.Intro.SemiFalseIII
-import Cereceda.Intro.TextSteps
-import Cereceda.Setting.CaseASteps
-import Cereceda.LB.GirthSteps
-import Cereceda.Setting.ZeroFull
-import Cereceda.Defs.Minor
-import Cereceda.Defs.Degeneracy
-import Cereceda.Setting.DegeneracyForm
-import Cereceda.LB.JMinor
-import Cereceda.LB.JDegrees
-import Cereceda.LB.JNotDense
-import Cereceda.LB.NamedCycles
-import Cereceda.Defs.PathClique
-import Cereceda.Defs.Example2
-import Cereceda.Intro.PathClique
-import Cereceda.Intro.ChordalKmn
-import Cereceda.Setting.TextMoves
-import Cereceda.Bip.TextCounts
-import Cereceda.LB.TextApex
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+public import Cereceda.Defs.Bipartite
+public import Cereceda.Defs.LowerBound
+public import Cereceda.Defs.Intro
+public import Cereceda.Cited.Cer07
+public import Cereceda.Bip.MainV40
+public import Cereceda.Bip.Example8Three
+public import Cereceda.Setting.CaseAPaper
+public import Cereceda.Setting.CaseAPaperCounts
+public import Cereceda.Defs.Example8
+public import Cereceda.LB.Cost
+public import Cereceda.Setting.Small
+public import Cereceda.Setting.Assembly
+public import Cereceda.Setting.Heights
+public import Cereceda.Setting.Degeneracy
+public import Cereceda.Setting.CaseA
+public import Cereceda.Setting.Sweep
+public import Cereceda.Intro.Examples
+public import Cereceda.Setting.Misc
+public import Cereceda.Intro.Subdivision
+public import Cereceda.Intro.Classes
+public import Cereceda.Intro.Connected
+public import Cereceda.Setting.SweepSteps
+public import Cereceda.Bip.Counts
+public import Cereceda.Bip.MuV40
+public import Cereceda.Bip.Example8
+public import Cereceda.LB.Sec4
+public import Cereceda.LB.LowerBounds
+public import Cereceda.LB.PathHeight
+public import Cereceda.Setting.HeightExtend
+public import Cereceda.Defs.Triangle
+public import Cereceda.Defs.Classes
+public import Cereceda.Bip.Triangle
+public import Cereceda.Intro.SemiFalse
+public import Cereceda.Intro.DistanceHereditary
+public import Cereceda.Defs.ColourDense
+public import Cereceda.Defs.OAT
+public import Cereceda.Cited.BJLPP14
+public import Cereceda.Cited.BH22
+public import Cereceda.Intro.ColourDense
+public import Cereceda.Intro.OAT
+public import Cereceda.Intro.SemiFalseIII
+public import Cereceda.Intro.TextSteps
+public import Cereceda.Setting.CaseASteps
+public import Cereceda.LB.GirthSteps
+public import Cereceda.Setting.ZeroFull
+public import Cereceda.Defs.Minor
+public import Cereceda.Defs.Degeneracy
+public import Cereceda.Setting.DegeneracyForm
+public import Cereceda.LB.JMinor
+public import Cereceda.LB.JDegrees
+public import Cereceda.LB.JNotDense
+public import Cereceda.LB.NamedCycles
+public import Cereceda.Defs.PathClique
+public import Cereceda.Defs.Example2
+public import Cereceda.Intro.PathClique
+public import Cereceda.Intro.ChordalKmn
+public import Cereceda.Setting.TextMoves
+public import Cereceda.Bip.TextCounts
+public import Cereceda.LB.TextApex
+
+@[expose] public section
 
 namespace Cereceda
 

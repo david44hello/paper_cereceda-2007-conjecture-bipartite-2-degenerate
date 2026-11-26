@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/LB/JDegrees.lean — J_ℓ: a_1 has degree at least 4, Grundy number at least 4, mad > 3.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.LB.Facts
-import Cereceda.Defs.Intro
-import Cereceda.Setting.Misc
+public import Cereceda.LB.Facts
+public import Cereceda.Defs.Intro
+public import Cereceda.Setting.Misc
+
+@[expose] public section
 
 namespace Cereceda
 

@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Setting/CaseAPaperCounts.lean — the case g != 0 of Theorem 3.1  along the paper's proof of Lemma 2.3.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -6,9 +8,11 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 inline proof (heights on `T`, `|E(v)| ≤ 4`, the sequence of Lemma 2.4; Setting/CaseAPaper.lean), for the proof modules
 (Setting/SweepSteps.lean). `lem_2_3_proved` (moved from Setting/CaseA.lean) now follows from it.
 -/
-import Cereceda.Defs.Instance
-import Cereceda.Setting.CaseA
-import Cereceda.Setting.CaseAPaper
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.CaseA
+public import Cereceda.Setting.CaseAPaper
+
+@[expose] public section
 
 namespace Cereceda
 

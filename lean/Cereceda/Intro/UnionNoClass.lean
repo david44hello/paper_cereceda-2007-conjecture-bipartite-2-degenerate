@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Intro/UnionNoClass.lean — embedding lemmas used by Intro/SemiFalse.lean
 (degrees, treewidth, chordless long cycles and `mad` pass along graph embeddings; disjoint unions keep degeneracy and
@@ -12,10 +14,12 @@ the vertex set). The Grundy number of `A ⊕g B` is at least those of `A` and `B
 leaves a summand, so the greedy colouring is the two greedy colourings side by side). The induced 6-cycle of the
 subdivided `K_5` is the subdivided triangle `0, 01, 1, 12, 2, 20`.
 -/
-import Cereceda.Defs.Intro
-import Cereceda.Defs.Basic
-import Cereceda.Intro.Classes
-import Cereceda.Setting.Misc
+public import Cereceda.Defs.Intro
+public import Cereceda.Defs.Basic
+public import Cereceda.Intro.Classes
+public import Cereceda.Setting.Misc
+
+@[expose] public section
 
 namespace Cereceda
 

@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Intro/Classes.lean — fans (the paper: `2`-degenerate but not bipartite; `intro_fans_proved`), the
 chordless 6-cycle and `K_{2,m}` facts used by Intro/UnionNoClass.lean, and
@@ -10,12 +12,14 @@ all vertices), `4m/(m+2) > 4 - ε` for `m = ⌈8/ε⌉`. Fans: treewidth <= 2 by
 `{apex, v_i, v_{i+1}}`; >= 2 by Helly (`Subdivision.helly`) for the triangle `apex, v_1, v_2`; not bipartite by the
 same triangle.
 -/
-import Cereceda.Defs.Intro
-import Cereceda.Defs.LowerBound
-import Cereceda.Setting.Degeneracy
-import Cereceda.Intro.Examples
-import Cereceda.Intro.Subdivision
-import Cereceda.LB.Facts
+public import Cereceda.Defs.Intro
+public import Cereceda.Defs.LowerBound
+public import Cereceda.Setting.Degeneracy
+public import Cereceda.Intro.Examples
+public import Cereceda.Intro.Subdivision
+public import Cereceda.LB.Facts
+
+@[expose] public section
 
 namespace Cereceda
 

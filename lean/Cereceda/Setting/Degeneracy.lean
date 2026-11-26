@@ -1,8 +1,12 @@
+module
+
 /-
 Cereceda/Setting/Degeneracy.lean — degeneracy: orders, subgraph form, (d+1)-colouring.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

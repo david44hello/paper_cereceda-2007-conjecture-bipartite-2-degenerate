@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Intro/ChordalKmn.lean — Remark 4.9: a complete bipartite graph is chordal bipartite, and a graph that embeds
 as an induced subgraph into a bipartite graph is bipartite.
@@ -8,7 +10,9 @@ cycle lie on different sides and are adjacent. In a cycle of length at least `6`
 vertices at positions `1, …, length` are distinct and only position `length` repeats position `0`, so the edge
 between them is a chord. An embedding is a homomorphism, and a 2-colouring pulls back along a homomorphism.
 -/
-import Cereceda.Defs.Intro
+public import Cereceda.Defs.Intro
+
+@[expose] public section
 
 namespace Cereceda.ChordalKmnAux
 

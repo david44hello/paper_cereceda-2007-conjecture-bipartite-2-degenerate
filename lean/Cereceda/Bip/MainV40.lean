@@ -1,11 +1,15 @@
+module
+
 /-
 Cereceda/Bip/MainV40.lean — Section 3 of the paper: Theorem 3.1 along the paper's proof (the greedy `μ` of
 Definition 3.7, Proposition 3.8 and Lemma 3.4;, 503 and 562-564), from the case g != 0 (a hypothesis:
 `sec3_caseA_counts`).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Bip.MuV40
-import Cereceda.Bip.Counts
+public import Cereceda.Bip.MuV40
+public import Cereceda.Bip.Counts
+
+@[expose] public section
 
 namespace Cereceda
 

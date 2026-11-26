@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/LowerBound.lean — the graphs H_n and J_n of Section 4, their colourings σ±, plain colourings, height
 functions on the path, and a straight-line drawing (for "planar").
@@ -7,7 +9,9 @@ TRUST SURFACE: read against Section 4 (`H_ℓ`; `σ±`, plain colourings and hei
 functions; `J_ℓ`  and 730). Lean's `n` is the paper's ℓ (the number of path vertices).
 INDEXING: the path vertex `Sum.inl i` (`i: Fin n`, 0-based) is the paper's `v_{i+1}`.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

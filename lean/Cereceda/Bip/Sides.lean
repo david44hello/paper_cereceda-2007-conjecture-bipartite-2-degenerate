@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/Sides.lean — Section 3 of the paper: a single-sink instance is connected; Lemma 3.5
 (sides) and the joiner and leaver facts of its proof.
@@ -8,7 +10,9 @@ is away from the sink, a joiner other than `s` on the sink's side, no `(2,1)` on
 it) and a finite check closes it. (The paper treats the patterns `(2,1)` and `(1,2)` directly; Lean
 excludes the other side by contradiction.) The hypothesis "single-sink" (`NoRoots`) is not used.
 -/
-import Cereceda.Bip.Basic
+public import Cereceda.Bip.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

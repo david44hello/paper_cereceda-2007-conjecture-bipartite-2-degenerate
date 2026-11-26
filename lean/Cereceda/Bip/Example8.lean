@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/Example8.lean — open problem 1: the 8-vertex instance where two moves per vertex fail.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -9,9 +11,11 @@ moves is already on its β colour (it never moves again). `certTree` lists the c
 every legal move from a listed state to a live state gives a listed state, and no listed state has the colouring β.
 The induction `no_seq` turns this into: no sequence from α to β moves every vertex at most twice.
 -/
-import Cereceda.Defs.Example8
-import Cereceda.Defs.Bipartite
-import Cereceda.Setting.Small
+public import Cereceda.Defs.Example8
+public import Cereceda.Defs.Bipartite
+public import Cereceda.Setting.Small
+
+@[expose] public section
 
 namespace Cereceda
 

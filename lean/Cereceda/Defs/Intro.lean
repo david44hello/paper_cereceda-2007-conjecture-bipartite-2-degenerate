@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Intro.lean — words used only in the introduction: once-subdivided graphs, the Grundy number (as in
 [BB18]), tree decompositions and treewidth.
@@ -7,7 +9,9 @@ TRUST SURFACE: read against the paper (the classes (i)-(v); chordal bipartite
 graphs, Remark 4.9; the Grundy number and first-fit colourings; subdivisions) and
 [BB18] p. 2.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

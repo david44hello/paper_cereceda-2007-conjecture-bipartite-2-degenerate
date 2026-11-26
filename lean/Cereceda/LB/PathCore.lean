@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/PathCore.lean — path-level cores of Lemmas 4.2 (lem:h1), 4.3 (lem:flat), 4.7 (lem:flat4) and of the
 first case of Proposition 4.1 of the paper (short version; Section 4). Imports Mathlib only; no paper definitions.
@@ -8,7 +10,9 @@ colour of position i (in a plain colouring the path uses only 0, 1, 2, so residu
 by ±1 at every step, in step with the colour (paper: s_i = col(v_{i+1}) - col(v_i) ∈ {+1, -1} mod 3, h(i+1) - h(i) = s_i).
 "A can move to c" = no position of one class has colour c (the class of a vertex's path neighbours).
 -/
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace Cereceda.PathAux
 

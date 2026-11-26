@@ -20,9 +20,19 @@ BANNED='sorry|admit|sorryAx|native_decide|implemented_by|extern|opaque|ofReduceB
 scan_sources() {
     local source_dir=$1 status=0 failed=0
     [[ -d "$source_dir" ]] || { echo "ERROR: missing source directory: $source_dir" >&2; return 2; }
+    # The independent registry challenge states two problems with deliberately open proofs.
+    # Scan every other token in that file under the same policy as the solution.
+    if [[ -f "$source_dir/RegistryChallenge.lean" ]]; then
+        local challenge="$source_dir/RegistryChallenge.lean"
+        if [[ $(grep -cE ' := by sorry$' "$challenge" || true) != 2 ]] ||
+           sed -E 's/ := by sorry$/ := by/' "$challenge" | rg -nw "$BANNED"; then
+            echo 'ERROR: unexpected registry challenge placeholder or forbidden construct.' >&2
+            failed=1
+        fi
+    fi
     # Deliberately conservative: forbidden words in comments and strings also fail (reword the comment).
     (cd "$source_dir" && rg --hidden --no-ignore -n -w --glob '*.lean' \
-        --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' --glob '!**/versions/**' "$BANNED" .) || status=$?
+        --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' --glob '!**/versions/**' --glob '!/RegistryChallenge.lean' "$BANNED" .) || status=$?
     if (( status == 0 )); then
         echo 'ERROR: proof hole or forbidden proof construct in local Lean sources (including Cited).' >&2
         failed=1

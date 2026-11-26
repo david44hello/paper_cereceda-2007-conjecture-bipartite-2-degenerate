@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/PathClique.lean — the graph of Section 1 that shows the order `n²` is best possible: a path joined to
 every vertex of a clique.
@@ -6,7 +8,9 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 TRUST SURFACE: read against the paper. Lean's `n` is the number of path vertices, `k` the number of
 clique vertices (the paper's `d - 1`). INDEXING: the path vertex `Sum.inl i` (`i: Fin n`, 0-based) is `v_{i+1}`.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

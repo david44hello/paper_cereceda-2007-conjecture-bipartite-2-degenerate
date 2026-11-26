@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/Cost.lean — Lemma 4.4 (lem:cost) of the paper "The Cereceda (2007) conjecture holds for bipartite
 2-degenerate graphs", the paper (statement, proof).
@@ -14,7 +16,9 @@ the value at i, for i + 1 < n. `q` is real (the paper uses q = (ℓ-29)/4 in Pro
 Proof = the paper's: f = g - h falls by at most 2 per step and by at least q in total; the pairs {k, n-1-k}, k ≤ m with
 m = ⌊q/4⌋, are disjoint and carry |f| ≥ q - 4k each; ∑_{k ≤ m} (q - 4k) = (m+1)(q - 2m) ≥ q²/8.
 -/
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace Cereceda.CostAux
 

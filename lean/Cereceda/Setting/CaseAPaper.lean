@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Setting/CaseAPaper.lean — the paper's own route of Lemma 2.3 (heights on T, |E(v)| <= 4, Lemma 2.4).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -8,9 +10,11 @@ constant on `T` (`Heights.diff_walk`), which gives the offsets; parity along wal
 apply `Heights.main` (Lemma 2.4 on any graph) to the subtype `T` with the lists `L v \ {0}`, and extend by `α` outside `T`
 (there `α = β`, and the neighbours of `T` outside `T` are on `0`).
 -/
-import Cereceda.Defs.Instance
-import Cereceda.Setting.CaseA
-import Cereceda.Setting.Heights
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.CaseA
+public import Cereceda.Setting.Heights
+
+@[expose] public section
 
 namespace Cereceda
 

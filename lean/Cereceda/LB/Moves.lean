@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/Moves.lean — Lemmas 4.2 (lem:h1), 4.3 (lem:flat), 4.7 (lem:flat4) of the paper (short version,
 Section 4) in this project's encoding (Cereceda/Defs/LowerBound.lean), and the height tracking along walks of R_4 used by
@@ -8,8 +10,10 @@ Route: the encoding-free cores of Cereceda/LB/PathCore.lean (namespace Cereceda.
 `pcol c i` of the path colours. In a plain proper colouring a path vertex never has the colour 3 (it is joined to an
 apex on 3), so two path colours differ exactly when their residues mod 3 differ.
 -/
-import Cereceda.Defs.LowerBound
-import Cereceda.LB.PathCore
+public import Cereceda.Defs.LowerBound
+public import Cereceda.LB.PathCore
+
+@[expose] public section
 
 namespace Cereceda.MovesAux
 

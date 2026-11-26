@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/Defs/Instance.lean — instances (paper Definition 2.2), greedy colourings, classes, cone instances.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 TRUST SURFACE: see Definition 2.2 and the cone construction in the proof of Lemma 2.5.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

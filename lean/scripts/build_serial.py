@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = "Cereceda"
-IMPORT = re.compile(r"^import\s+(\S+)", re.M)
+IMPORT = re.compile(r"^(?:public )?import\s+(\S+)", re.M)
 
 
 def local_imports(path):

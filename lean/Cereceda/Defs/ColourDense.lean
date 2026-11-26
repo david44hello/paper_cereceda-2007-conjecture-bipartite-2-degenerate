@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/ColourDense.lean — class (iii) of Section 1: the k-colour-dense graphs of [BJLPP14, Section 3],
 defined in Remark 4.8 and, for k = 2, in Remark 4.9.
@@ -11,7 +13,9 @@ components of the graph minus S; S ⊆ N(v); the component D of u in the graph m
 |D ∪ S| ≤ 3; and identifying u with v gives a 3-colour-dense graph." and "Replacing 3 by 2 in the definition of
 3-colour-dense graphs (Remark 4.8) gives the 2-colour-dense graphs".
 -/
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace Cereceda
 

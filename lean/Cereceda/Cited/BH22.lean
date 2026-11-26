@@ -1,3 +1,5 @@
+module
+
 /-
 Bousquet and Heinrich, Theorem 1 (first bullet), for the quadratic bound with sufficiently many colours. The planar deduction uses this result at degeneracy three with at least six colours.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -19,7 +21,9 @@ constant `C`, allowed to depend on `d` and `k`, with `diam R_k(G) ≤ C n²` for
 NOT CITED HERE: [BH22, Theorem 2] ("Let G be a planar bipartite graph. The diameter of G(G, 5) is at most 4n²"). Mathlib
 has no planar graphs, so it is a hypothesis of the planarity-free row `intro_planar_bipartite_deduction`.
 -/
-import Cereceda.Defs.Basic
+public import Cereceda.Defs.Basic
+
+@[expose] public section
 
 namespace Cereceda.Cited
 

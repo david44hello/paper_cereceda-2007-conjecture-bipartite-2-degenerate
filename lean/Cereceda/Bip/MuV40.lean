@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/MuV40.lean — Section 3 of the paper: Lemma 3.6, the greedy `μ` of Definition 3.7,
 Proposition 3.8, and the step of the proof of Theorem 3.1.
@@ -8,7 +10,9 @@ Route = the paper's. Lemma 3.6 (a), (b) are `Bip.fixed2_out_fixed` / `Bip.high_t
 proof (a candidate for `μ(v)` exists; a fixed `v` has the candidate `α(v)`); `Bip.greedyMu` builds `μ` by recursion
 along the instance order (least candidate among `0, 1, 2, 3`); uniqueness by strong induction on the rank.
 -/
-import Cereceda.Bip.SidesFacts
+public import Cereceda.Bip.SidesFacts
+
+@[expose] public section
 
 namespace Cereceda
 

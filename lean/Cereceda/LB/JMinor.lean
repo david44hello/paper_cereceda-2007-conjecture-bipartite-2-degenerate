@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/JMinor.lean — a `K_m` minor forces treewidth at least `m - 1`; `J_ℓ` has `K_4` as a minor, so its treewidth
 is at least `3`.
@@ -10,9 +12,11 @@ for subtrees (`Subdivision.helly`) one bag meets all `m` disjoint sets `B x`, so
 sanity tests: `K_3` has no `K_4` minor (four disjoint nonempty sets do not fit in three vertices); the 4-cycle has no
 `K_4` minor (it has a tree decomposition of width `2`, bags `{0, 1, 2}` and `{0, 2, 3}`).
 -/
-import Cereceda.Defs.Minor
-import Cereceda.Defs.Intro
-import Cereceda.Intro.Subdivision
+public import Cereceda.Defs.Minor
+public import Cereceda.Defs.Intro
+public import Cereceda.Intro.Subdivision
+
+@[expose] public section
 
 namespace Cereceda
 

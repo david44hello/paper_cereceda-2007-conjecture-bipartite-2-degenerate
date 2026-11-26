@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/Defs/Triangle.lean — the instance of Remark 3.9 (`tri`, its lists and out-neighbours, its five moves `triMoves`) and the graph
 of open problem 2 (`spacedGraph`), the paper.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Instance
-import Cereceda.Defs.LowerBound
+public import Cereceda.Defs.Instance
+public import Cereceda.Defs.LowerBound
+
+@[expose] public section
 
 namespace Cereceda
 

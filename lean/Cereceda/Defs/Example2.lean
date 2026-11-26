@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Example2.lean — the instance on two vertices of the example after Lemma 3.4:
 the sink `s` and one more vertex `u` with `N⁺(u) = {s}`.
@@ -6,7 +8,9 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 TRUST SURFACE. Vertices `s, u` = `Fin 2` (`s` = `0`, `u` = `1`), instance order = index, sink `s` with
 the list `{0,1}`, `g = 0` and `x = 1`; `N⁺(u) = {s}` and `L(u) = {0,1,2,3}`.
 -/
-import Cereceda.Defs.Instance
+public import Cereceda.Defs.Instance
+
+@[expose] public section
 
 namespace Cereceda
 

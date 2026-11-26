@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Setting/SweepSteps.lean — abstract: n stages, every vertex at most twice per stage.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -7,13 +9,15 @@ current vertex is already greedy, else it is the sequence of Theorem 3.1 on the 
 `thm_1_2_cones_proved`), along the paper's proof (`thm_3_1_of_v40` with `sec3_caseA_counts_paper_proved`), lifted
 to `G` (`Sweep.isSeq_lift`); Theorem 3.1 moves every cone vertex at most twice, and the lift keeps the counts. After the n steps every vertex is greedy, so the colouring is the unique all-greedy `γ`.
 -/
-import Cereceda.Defs.Basic
-import Cereceda.Defs.Instance
-import Cereceda.Setting.Sweep
-import Cereceda.Setting.Degeneracy
-import Cereceda.Setting.Small
-import Cereceda.Setting.CaseAPaperCounts
-import Cereceda.Bip.MainV40
+public import Cereceda.Defs.Basic
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.Sweep
+public import Cereceda.Setting.Degeneracy
+public import Cereceda.Setting.Small
+public import Cereceda.Setting.CaseAPaperCounts
+public import Cereceda.Bip.MainV40
+
+@[expose] public section
 
 namespace Cereceda
 

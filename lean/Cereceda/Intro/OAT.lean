@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/Intro/OAT.lean — bipartite OAT graphs are semi-false (Remark 4.9): complete
 bipartite graphs, disjoint unions and adding a vertex `u` with `N(u) ⊆ N(v)` keep a graph semi-false, and by
 induction along the construction a bipartite OAT graph is semi-false.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.OAT
+public import Cereceda.Defs.OAT
+
+@[expose] public section
 
 namespace Cereceda
 

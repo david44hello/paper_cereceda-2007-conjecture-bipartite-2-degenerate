@@ -1,10 +1,14 @@
+module
+
 /-
 Cereceda/LB/JNotDense.lean — J_ℓ is connected, has girth 6 and minimum degree ≥ 2, and is not 3-colour-dense
 .
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.ColourDense
-import Cereceda.LB.GirthJ
+public import Cereceda.Defs.ColourDense
+public import Cereceda.LB.GirthJ
+
+@[expose] public section
 
 namespace Cereceda
 

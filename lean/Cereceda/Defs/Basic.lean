@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Defs/Basic.lean — graph-level definitions for the paper
 "The Cereceda (2007) conjecture holds for bipartite 2-degenerate graphs" (Dave Goel).
@@ -6,7 +8,9 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 
 Colours are `Fin k`; the paper's colours `0 < 1 < 2 < 3` are `Fin 4`.
 -/
-import Mathlib
+public import Mathlib
+
+@[expose] public section
 
 namespace Cereceda
 

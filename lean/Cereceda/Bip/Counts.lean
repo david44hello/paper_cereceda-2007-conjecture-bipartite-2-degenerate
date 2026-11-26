@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/Counts.lean — Theorem 3.1 helpers: the length bound from the per-vertex move counts, and sorted vertex lists.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
@@ -5,7 +7,9 @@ Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache 
 The two lemmas are
 `length_le_of_counts` (used by Bip/MainV40.lean and Paper/Statements.lean) and `sorted_all` (used by Bip/MainV40.lean).
 -/
-import Cereceda.Bip.Basic
+public import Cereceda.Bip.Basic
+
+@[expose] public section
 
 namespace Cereceda
 

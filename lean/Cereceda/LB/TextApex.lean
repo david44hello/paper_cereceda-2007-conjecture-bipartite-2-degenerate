@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/LB/TextApex.lean — the text's steps on the apices: `J_ℓ` from `H_ℓ`, the fan's apex against `a` and `b`, leaving
 the colour `3`, moves around apex moves, no apex move (the paper, 194, 693-696, 701-704, 712-713, 718-719, 754-757).
@@ -8,7 +10,9 @@ new colour are two colours that no path vertex has. `H_ℓ`: the path colours `0
 `2` to `a` and `0` to `b`. The moves before and after an apex move, and the case without apex moves, are
 `walk_apex_halves` and `walk_no_apex_move` (LB/LowerBounds.lean) with the `q` of Propositions 4.1 and 4.6.
 -/
-import Cereceda.LB.LowerBounds
+public import Cereceda.LB.LowerBounds
+
+@[expose] public section
 
 namespace Cereceda.TextApexAux
 

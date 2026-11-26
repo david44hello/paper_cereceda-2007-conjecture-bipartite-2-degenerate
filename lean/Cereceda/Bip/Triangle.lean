@@ -1,3 +1,5 @@
+module
+
 /-
 Cereceda/Bip/Triangle.lean — proofs of the rows of Remark 3.9, a consequence of Lemma 3.5 on
 joiners, leavers and fixed vertices by side, open problems 1-2 (the paper: 5-cycle; 6-cycles and girth) and
@@ -5,12 +7,14 @@ Propositions 4.1 / 4.6 in the vertex count (634, 718, 731) (`*_proved`; the vert
 the diameter, which Statements supplies from Theorem 1.2, as `prop_4_1_proved` does).
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Triangle
-import Cereceda.Defs.Bipartite
-import Cereceda.Setting.Small
-import Cereceda.Bip.Sides
-import Cereceda.Bip.Example8
-import Cereceda.LB.LowerBounds
+public import Cereceda.Defs.Triangle
+public import Cereceda.Defs.Bipartite
+public import Cereceda.Setting.Small
+public import Cereceda.Bip.Sides
+public import Cereceda.Bip.Example8
+public import Cereceda.LB.LowerBounds
+
+@[expose] public section
 
 namespace Cereceda
 

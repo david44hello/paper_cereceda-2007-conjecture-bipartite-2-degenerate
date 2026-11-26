@@ -1,12 +1,16 @@
+module
+
 /-
 Cereceda/Setting/Misc.lean — small claims: Grundy number is a maximum, five colours, two out-neighbours -> full list,
 limits.
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Cereceda.Defs.Intro
-import Cereceda.Defs.Instance
-import Cereceda.Setting.Small
-import Cereceda.Setting.CaseA
+public import Cereceda.Defs.Intro
+public import Cereceda.Defs.Instance
+public import Cereceda.Setting.Small
+public import Cereceda.Setting.CaseA
+
+@[expose] public section
 
 namespace Cereceda
 
