@@ -880,7 +880,7 @@ theorem sec4_Hgraph (n : ℕ) (hn : 2 ≤ n) :
 its degeneracy is `2`"; Proposition 1.3, "degeneracy `2`"): `H_n` (`n ≥ 3`) is not `1`-degenerate. -/
 theorem sec4_Hgraph_not_one_degenerate (n : ℕ) (hn : 3 ≤ n) : ¬ IsDegenerate (Hgraph n) 1 := by
   exact sec4_Hgraph_not_one_degenerate_proved n hn
-
+set_option backward.proofsInPublic true in
 /-- Section 4.1: "For `ℓ ≥ 3` it contains the `4`-cycle `a v_1 v_2 v_3 a`, so it is not a forest".
 Lean: the closed walk `a, v_1, v_2, v_3, a` (`a = Sum.inr 0`, `v_i = Sum.inl (i-1)`) is a cycle of length `4`, so
 `H_n` (`n ≥ 3`) is not acyclic. -/
@@ -1042,7 +1042,7 @@ theorem sec4_Jgraph (n : ℕ) (hn : 5 ≤ n) :
       IsDegOrder (Jgraph n) 2 (finSumFinEquiv : Fin n ⊕ Fin 4 ≃ Fin (n + 4)) ∧
       IsProperFn (Jgraph n) (sideJ n) ∧ (Jgraph n).egirth = 6 := by
   exact sec4_Jgraph_proved n hn
-
+set_option backward.proofsInPublic true in
 /-- Section 4.2: "We obtain `J_ℓ` from `H_ℓ` by splitting `a` into `a_1` and `a_3`, and `b` into `a_0`
 and `a_2`, each new vertex keeping every second path neighbour of the old one": merging `a_1, a_3` into `a` and
 `a_0, a_2` into `b` maps the edges of `J_ℓ` onto those of `H_ℓ`, and two consecutive path neighbours `v_i, v_{i+2}` of
@@ -1087,7 +1087,7 @@ theorem sec4_J_two_apex_cycle (n : ℕ) {u : Fin n ⊕ Fin 4} (w : (Jgraph n).Wa
 so its degeneracy is `2`"; Proposition 1.3, "degeneracy `2`"): `J_n` (`n ≥ 5`) is not `1`-degenerate. -/
 theorem sec4_Jgraph_not_one_degenerate (n : ℕ) (hn : 5 ≤ n) : ¬ IsDegenerate (Jgraph n) 1 := by
   exact sec4_Jgraph_not_one_degenerate_proved n hn
-
+set_option backward.proofsInPublic true in
 /-- Section 4.2: "Finally, the `6`-cycle `a_1 v_1 v_2 v_3 v_4 v_5 a_1` shows that `J_ℓ` is not a forest".
 Lean: the closed walk `a_1, v_1, …, v_5, a_1` (`a_1 = Sum.inr 1`, `v_i = Sum.inl (i-1)`) is a cycle of length `6`, so
 `J_n` (`n ≥ 5`) is not acyclic. -/
@@ -1138,7 +1138,7 @@ theorem rem_4_8_i (n : ℕ) (hn : 15 ≤ n) :
     IsMinorModel (⊤ : SimpleGraph (Fin 4)) (Jgraph n) (Jbranch n) ∧ HasMinor (Jgraph n) (⊤ : SimpleGraph (Fin 4)) ∧
       3 ≤ treewidth (Jgraph n) :=
   rem_4_8_i_proved n hn
-
+set_option backward.proofsInPublic true in
 /-- Remark 4.8 (ii), the paper: "The vertex `a_1` has degree at least `4`, with neighbours `v_1`, `v_5`, `v_9` and
 `v_13`" (`a_1` = `Sum.inr 1`, `v_i` = `Sum.inl` of `i - 1`); so the maximum degree of `J_ℓ` exceeds `3`. -/
 theorem rem_4_8_ii (n : ℕ) (hn : 15 ≤ n) :
@@ -1165,7 +1165,7 @@ theorem rem_4_8_iii (n : ℕ) (hn : 15 ≤ n) :
         ¬ ((compMinus (Jgraph n) S u).ncard = 1 ∨ (compMinus (Jgraph n) S u ∪ S).ncard ≤ 3)) ∧
       ¬ IsColourDense 3 (Jgraph n) :=
   rem_4_8_iii_proved n hn
-
+set_option backward.proofsInPublic true in
 /-- Remark 4.8 (iv), the paper: "Its Grundy number is at least `4`, since a first-fit colouring in an order that
 begins with `v_1, v_4, v_5, v_10, v_7, v_8, v_9, a_1` gives these vertices the colours `1, 1, 2, 1, 1, 2, 3, 4`"
 (`L` lists these eight vertices; Lean's colours start at `0`). The first part says that such an order exists. -/
@@ -1237,7 +1237,7 @@ theorem open_1_two_moves_fail :
     ∀ α β : Fin 8 → Fin 4, ex8.IsGreedy ex8.x α → ex8.IsGreedy ex8.g β →
       ¬ ∃ ms, ex8.IsSeq α ms β ∧ ∀ v, movesOf ms v ≤ 2 := by
   exact open_1_two_moves_fail_proved
-
+set_option backward.proofsInPublic true in
 /-- Open problem 2: "each `a_j` (`0 ≤ j < p`) is joined to the path vertices `v_i` with
 `i ≡ j (mod p)`" (the graph is `spacedGraph ℓ p`), and "if `i + p + 1 ≤ ℓ` and `j ≡ i (mod p)`, then
 `a_j v_i v_{i+1} a_{j+1} v_{i+p+1} v_{i+p} a_j` is a cycle of length `6`, where `a_p` means `a_0`". For `p ≥ 2` and `1 ≤ i`, the six vertices
@@ -1253,7 +1253,7 @@ theorem open_2_six_cycle (n p : ℕ) (hp : 2 ≤ p) (i : ℕ) (hi : 1 ≤ i) (hi
     G.Adj aj vi ∧ G.Adj vi vi1 ∧ G.Adj vi1 aj1 ∧ G.Adj aj1 vip1 ∧ G.Adj vip1 vip ∧ G.Adj vip aj ∧
       [aj, vi, vi1, aj1, vip1, vip].Nodup :=
   open_2_six_cycle_proved n p hp i hi hin
-/-- Open problem 2: "We cannot extend the construction of Section 4.2 to girth `7` by changing the
+set_option backward.proofsInPublic true in /-- Open problem 2: "We cannot extend the construction of Section 4.2 to girth `7` by changing the
 spacing. If, for a spacing `p ≥ 2`, each `a_j` (`0 ≤ j < p`) is joined to the path vertices `v_i` with `i ≡ j (mod p)`,
 then the girth is at most `6` once `ℓ ≥ p + 2`": for `p ≥ 2` and `ℓ ≥ p + 2`, the graph `spacedGraph ℓ p` has a cycle of length at most `6` (`egirth`,
 the length of a shortest cycle, `⊤` if there is none, is at most `6`); the cycle is the one of `open_2_six_cycle` with

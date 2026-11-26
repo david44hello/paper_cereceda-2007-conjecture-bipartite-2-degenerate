@@ -510,7 +510,7 @@ theorem sec4_Hgraph (n : ℕ) (hn : 2 ≤ n) :
 
 theorem sec4_Hgraph_not_one_degenerate (n : ℕ) (hn : 3 ≤ n) : ¬ IsDegenerate (Hgraph n) 1 :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem sec4_Hgraph_four_cycle (n : ℕ) (hn : 3 ≤ n) :
     ∃ w : (Hgraph n).Walk (.inr 0) (.inr 0), w.IsCycle ∧ w.length = 4 ∧
       w.support = [.inr 0, .inl ⟨0, by omega⟩, .inl ⟨1, by omega⟩, .inl ⟨2, by omega⟩, .inr 0] ∧
@@ -616,7 +616,7 @@ theorem sec4_Jgraph (n : ℕ) (hn : 5 ≤ n) :
       IsDegOrder (Jgraph n) 2 (finSumFinEquiv : Fin n ⊕ Fin 4 ≃ Fin (n + 4)) ∧
       IsProperFn (Jgraph n) (sideJ n) ∧ (Jgraph n).egirth = 6 :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem sec4_J_from_H (n : ℕ) :
     (∀ u v : Fin n ⊕ Fin 2, (Hgraph n).Adj u v ↔ ∃ u' v' : Fin n ⊕ Fin 4, (Jgraph n).Adj u' v' ∧
       Sum.map id (fun k : Fin 4 => (⟨(k.val + 1) % 2, Nat.mod_lt _ (by norm_num)⟩ : Fin 2)) u' = u ∧
@@ -646,7 +646,7 @@ theorem sec4_J_two_apex_cycle (n : ℕ) {u : Fin n ⊕ Fin 4} (w : (Jgraph n).Wa
 
 theorem sec4_Jgraph_not_one_degenerate (n : ℕ) (hn : 5 ≤ n) : ¬ IsDegenerate (Jgraph n) 1 :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem sec4_Jgraph_six_cycle (n : ℕ) (hn : 5 ≤ n) :
     ∃ w : (Jgraph n).Walk (.inr 1) (.inr 1), w.IsCycle ∧ w.length = 6 ∧
       w.support = [.inr 1, .inl ⟨0, by omega⟩, .inl ⟨1, by omega⟩, .inl ⟨2, by omega⟩, .inl ⟨3, by omega⟩,
@@ -680,7 +680,7 @@ theorem rem_4_8_i (n : ℕ) (hn : 15 ≤ n) :
     IsMinorModel (⊤ : SimpleGraph (Fin 4)) (Jgraph n) (Jbranch n) ∧ HasMinor (Jgraph n) (⊤ : SimpleGraph (Fin 4)) ∧
       3 ≤ treewidth (Jgraph n) :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem rem_4_8_ii (n : ℕ) (hn : 15 ≤ n) :
     (Jgraph n).Adj (.inr 1) (.inl ⟨0, by omega⟩) ∧ (Jgraph n).Adj (.inr 1) (.inl ⟨4, by omega⟩) ∧
       (Jgraph n).Adj (.inr 1) (.inl ⟨8, by omega⟩) ∧ (Jgraph n).Adj (.inr 1) (.inl ⟨12, by omega⟩) ∧
@@ -698,7 +698,7 @@ theorem rem_4_8_iii (n : ℕ) (hn : 15 ≤ n) :
         ¬ ((compMinus (Jgraph n) S u).ncard = 1 ∨ (compMinus (Jgraph n) S u ∪ S).ncard ≤ 3)) ∧
       ¬ IsColourDense 3 (Jgraph n) :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem rem_4_8_iv (n : ℕ) (hn : 15 ≤ n) :
     let L : List (Fin n ⊕ Fin 4) := [.inl ⟨0, by omega⟩, .inl ⟨3, by omega⟩, .inl ⟨4, by omega⟩, .inl ⟨9, by omega⟩,
       .inl ⟨6, by omega⟩, .inl ⟨7, by omega⟩, .inl ⟨8, by omega⟩, .inr 1]
@@ -743,7 +743,7 @@ theorem open_1_two_moves_fail :
     ∀ α β : Fin 8 → Fin 4, ex8.IsGreedy ex8.x α → ex8.IsGreedy ex8.g β →
       ¬ ∃ ms, ex8.IsSeq α ms β ∧ ∀ v, movesOf ms v ≤ 2 :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem open_2_six_cycle (n p : ℕ) (hp : 2 ≤ p) (i : ℕ) (hi : 1 ≤ i) (hin : i + p + 1 ≤ n) :
     let G := spacedGraph n p (by omega)
     let aj : Fin n ⊕ Fin p := .inr ⟨i % p, Nat.mod_lt _ (by omega)⟩
@@ -755,7 +755,7 @@ theorem open_2_six_cycle (n p : ℕ) (hp : 2 ≤ p) (i : ℕ) (hi : 1 ≤ i) (hi
     G.Adj aj vi ∧ G.Adj vi vi1 ∧ G.Adj vi1 aj1 ∧ G.Adj aj1 vip1 ∧ G.Adj vip1 vip ∧ G.Adj vip aj ∧
       [aj, vi, vi1, aj1, vip1, vip].Nodup :=
   sorry
-
+set_option backward.proofsInPublic true in
 theorem open_2_girth (n p : ℕ) (hp : 2 ≤ p) (hn : p + 2 ≤ n) : (spacedGraph n p (by omega)).egirth ≤ 6 :=
   sorry
 
