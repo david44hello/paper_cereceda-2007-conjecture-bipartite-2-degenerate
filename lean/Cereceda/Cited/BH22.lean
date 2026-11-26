@@ -1,11 +1,8 @@
 /-
-Cereceda/Cited/BH22.lean — the cited statement [BH22, Theorem 1] (first bullet), used for the claim that the conjecture
-holds for all planar bipartite graphs (short v4.24 l. 117 and 121-124: degeneracy `3`, "which are `3`-degenerate by Euler's
-formula", and "For these graphs, Theorems 1 and 2 of [BH22] give `diam R_k(G) = O(n²)` for every `k ≥ 5`"; Theorem 1
-gives `k ≥ 6 = (3/2)(3+1)`).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Bousquet and Heinrich, Theorem 1 (first bullet), for the quadratic bound with sufficiently many colours. The planar deduction uses this result at degeneracy three with at least six colours.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
-SOURCE: M. Bousquet and M. Heinrich, A polynomial version of Cereceda's conjecture, arXiv:1903.05619v1 (the version
+SOURCE (refereed JCTB article): N. Bousquet and M. Heinrich, A polynomial version of Cereceda's conjecture, arXiv:1903.05619v1 (the version
 the paper's theorem numbers cite; arXiv has only v1; journal version J. Combin. Theory Ser. B 155 (2022)); "txt l." = a
 line of a plain-text copy of the arXiv PDF.
 - Theorem 1 (txt l. 123-125), verbatim: "Let d, k ∈ N and G be a d-degenerate graph. Then G(G, k) has diameter at most: • Cn² if
@@ -28,7 +25,7 @@ namespace Cereceda.Cited
 
 /-- [BH22, Theorem 1], first bullet, in the weakest form of "at most `Cn²`": a constant for each pair `d`, `k` with
 `k ≥ (3/2)(d + 1)`. -/
-axiom bh22_thm1_quadratic : ∀ d k : ℕ, 3 * (d + 1) ≤ 2 * k → ∃ C : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V]
+def BH22Thm1Quadratic : Prop := ∀ d k : ℕ, 3 * (d + 1) ≤ 2 * k → ∃ C : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj], IsDegenerate G d →
       (recolGraph G k).ediam ≤ ((C * Fintype.card V ^ 2 : ℕ) : ℕ∞)
 

@@ -2,7 +2,7 @@ import Cereceda.Defs.LowerBound
 
 /-!
 Cereceda/LB/Planar.lean — `H_n` has a straight-line planar drawing (paper Section 4).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 ## version 0.21 - 20261027_0910 — installed; namespace Cereceda.PlanarAux (no clash with team names).
 ## version 0.11 - 20261027 — first version.
 

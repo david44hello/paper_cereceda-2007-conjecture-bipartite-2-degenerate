@@ -1,7 +1,7 @@
 /-
 Cereceda/LB/JNotDense.lean — J_ℓ is connected, has girth 6 and minimum degree ≥ 2, and is not 3-colour-dense
-(short v4.24 l. 779-785).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.ColourDense
 import Cereceda.LB.GirthJ
@@ -195,7 +195,7 @@ theorem case_pair {V : Type} [Fintype V] [DecidableEq V] {G : SimpleGraph V} [De
 end JNotDense
 
 open JNotDense in
-/-- Remark 4.8 (iii), v4.24 l. 781-785, the general step (any graph with minimum degree ≥ 2 and girth ≥ 6): "no
+/-- Remark 4.8 (iii), the paper, the general step (any graph with minimum degree ≥ 2 and girth ≥ 6): "no
 S, u, v and D have the first three properties. If |D| = 1, then D = {u} and N(u) ⊆ S ⊆ N(v); as u has degree at least
 2, u and v have at least two common neighbours, and J_ℓ has a cycle of length 4. If |D| ≥ 2, then |S| ≤ 1, since
 |D ∪ S| ≤ 3. The empty set is not a separator of a connected graph. If S = {z}, then D consists of two adjacent
@@ -230,7 +230,7 @@ theorem no_identification_of_girth {V : Type} [Fintype V] [DecidableEq V] (G : S
       exact not_six_le_of_le_four hgirth ((case_pair hdeg hu hw hwu h3).trans (by norm_num))
 
 open JNotDense in
-/-- Remark 4.8 (iii), v4.24 l. 780-781, for any nonempty graph with minimum degree ≥ 2 and girth ≥ 6: "It is not a
+/-- Remark 4.8 (iii), the paper, for any nonempty graph with minimum degree ≥ 2 and girth ≥ 6: "It is not a
 disjoint union of cliques, so it suffices to show that no S, u, v and D have the first three properties." -/
 theorem not_colourDense_of_girth {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (hdeg : ∀ x, 2 ≤ G.degree x) (hgirth : 6 ≤ G.egirth) : ¬ IsColourDense 3 G := by
@@ -324,7 +324,7 @@ theorem J_not_transitive (n : ℕ) (hn : 3 ≤ n) :
 end JNotDense
 
 open JNotDense in
-/-- Remark 4.8 (iii), v4.24 l. 779-785: "The graph J_ℓ is connected, has more than three vertices and girth 6, and has
+/-- Remark 4.8 (iii), the paper: "The graph J_ℓ is connected, has more than three vertices and girth 6, and has
 minimum degree at least 2, since each v_i has a neighbour on the path and a neighbour a_j, and each a_j has at least two
 neighbours on the path. It is not a disjoint union of cliques, so it suffices to show that no S, u, v and D have the
 first three properties." -/

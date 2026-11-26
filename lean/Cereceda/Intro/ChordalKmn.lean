@@ -1,7 +1,7 @@
 /-
 Cereceda/Intro/ChordalKmn.lean — Remark 4.9: a complete bipartite graph is chordal bipartite, and a graph that embeds
-as an induced subgraph into a bipartite graph is bipartite (short v4.24 l. 803-805).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+as an induced subgraph into a bipartite graph is bipartite.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 PROOF ROUTE: along a walk in `K_{m,n}` the side changes at every step, so the vertices at positions `0` and `3` of a
 cycle lie on different sides and are adjacent. In a cycle of length at least `6` they are not consecutive: the
@@ -59,7 +59,7 @@ namespace Cereceda
 
 open SimpleGraph ChordalKmnAux
 
-/-- Remark 4.9, v4.24 l. 805: the complete bipartite graph `K_{m,n}` "is chordal bipartite": it is bipartite, and in
+/-- Remark 4.9: the complete bipartite graph `K_{m,n}` "is chordal bipartite": it is bipartite, and in
 every cycle of length at least `6` the vertices at positions `0` and `3` are adjacent (they lie on different sides)
 but not consecutive on the cycle, so they form a chord. -/
 theorem rem_4_9_Kmn_chordal_proved (m n : ℕ) : IsChordalBipartite (completeBipartiteGraph (Fin m) (Fin n)) := by
@@ -67,7 +67,7 @@ theorem rem_4_9_Kmn_chordal_proved (m n : ℕ) : IsChordalBipartite (completeBip
   exact ⟨v, w.start_mem_support, w.getVert 3, w.getVert_mem_support 3,
     adj_of_side (getVert_three_side w (by omega)), not_mem_edges_zero_three hw h6⟩
 
-/-- Remark 4.9, v4.24 l. 803-804: "every graph built along the way is an induced subgraph of the final graph. If the
+/-- Remark 4.9: "every graph built along the way is an induced subgraph of the final graph. If the
 final graph is bipartite, so are all of them": a graph `G` that embeds into a bipartite graph `K` (as an induced
 subgraph, `G ↪g K`) is bipartite. -/
 theorem rem_4_9_bipartite_down_proved {V W : Type} (G : SimpleGraph V) (K : SimpleGraph W) (φ : G ↪g K)

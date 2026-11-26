@@ -1,7 +1,7 @@
 /-
 Cereceda/Bip/TextCounts.lean — two steps of the text of Section 3: the count of colours that shows where the greedy
-choice of `μ` can fail (short v4.24 l. 503-505), and the example on two vertices after Lemma 3.4 (l. 474-477).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+choice of `μ` can fail, and the example on two vertices after Lemma 3.4.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Instance
 import Cereceda.Defs.Example2
@@ -40,7 +40,7 @@ end TextCounts
 
 open TextCounts
 
-/-- Section 3, v4.24 l. 503-505: "We shall choose `μ` greedily, in instance order (Definition 3.7). A count of colours
+/-- Section 3: "We shall choose `μ` greedily, in instance order (Definition 3.7). A count of colours
 shows that this can fail only at a vertex on `2` in `α` or in `β` whose two out-neighbours take both `2` and `3` in
 `μ`." If no colour of `L(v)` is at least `max(α(v), β(v))` and free of the colours `μ(u)` of the out-neighbours `u` of
 `v`, then `v` is on `2` in `α` or in `β`, and two out-neighbours of `v` take `2` and `3` in `μ`. The count uses only
@@ -106,7 +106,7 @@ end Ex2Aux
 
 open Ex2Aux
 
-/-- Section 3, v4.24 l. 474-477 (the example after Lemma 3.4, instance `ex2`: sink `s` = `0` with the list `{0,1}` and
+/-- Section 3 (the example after Lemma 3.4, instance `ex2`: sink `s` = `0` with the list `{0,1}` and
 `x = 1`, one more vertex `u` = `1` with `N⁺(u) = {s}` and the list `{0,1,2,3}`): `α` and `β` exist; "Then `α(u) = 0` and
 `β(u) = 1`. We can take `μ(u) = 2`": `μ = (s ↦ 1, u ↦ 2)` satisfies the hypotheses of Lemma 3.4 (proper, in the lists,
 at least `α` and `β`, `μ(s) = x`); "Neither `s` nor `u` can move directly to its colour in `β`, the current colour of

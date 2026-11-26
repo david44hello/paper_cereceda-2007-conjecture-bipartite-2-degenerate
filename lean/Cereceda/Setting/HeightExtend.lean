@@ -1,7 +1,7 @@
 /-
 Cereceda/Setting/HeightExtend.lean — a height given only on one component extends to the whole graph (the
-paper's heights in the proof of Lemma 2.3 are "height functions `h_α` of `α|_T` and `h_β` of `β|_T`", short v4.24 l. 363).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+paper's heights in the proof of Lemma 2.3 are "height functions `h_α` of `α|_T` and `h_β` of `β|_T`").
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 If some height of `c` on `F` exists (`h0`), and `h` is a height of `c` on the component of `s` only, then the function
 equal to `h` on that component and to `h0` elsewhere is a height on `F`: no edge of `F` leaves a component.

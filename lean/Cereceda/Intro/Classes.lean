@@ -1,8 +1,8 @@
 /-
-Cereceda/Intro/Classes.lean — fans (short v4.24 l. 105: `2`-degenerate but not bipartite; `intro_fans_proved`), the
+Cereceda/Intro/Classes.lean — fans (the paper: `2`-degenerate but not bipartite; `intro_fans_proved`), the
 chordless 6-cycle and `K_{2,m}` facts used by Intro/UnionNoClass.lean, and
-`intro_no_class_contains_all_proved`, an earlier proof route of Section 1 (not in v4.24).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+`intro_no_class_contains_all_proved`, an earlier proof route of Section 1 (not in the paper).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 Routes. C_6: Mathlib's 6-cycle `cycleGraph.cycle 3` is a cycle of length 6 whose edges are all the edges of C_6, so
 it has no chord. K_{2,4}: degrees 4 (left) and 2 (right). K_{2,m}: `mad` is at least the average degree (the set of

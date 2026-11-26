@@ -1,6 +1,6 @@
 /-
-Cereceda/Setting/ZeroFull.lean — in a greedy colouring of an instance with `0 < g`, the colour `0` is full (short v4.24 l. 336-337).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/Setting/ZeroFull.lean — in a greedy colouring of an instance with `0 < g`, the colour `0` is full.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Instance
 
@@ -26,7 +26,7 @@ theorem zero_mem_used_of_ne {L used : Finset (Fin 4)} {y : Fin 4} (hy : IsLeastF
 
 end ZeroFull
 
-/-- Short v4.24 l. 336-337 (proof of Lemma 2.3, where `0 < g < x`): "This rule also shows that the colour $0$ is full in
+/-- the paper (proof of Lemma 2.3, where `0 < g < x`): "This rule also shows that the colour $0$ is full in
 $\alpha$ and in $\beta$, that is, every vertex whose list contains $0$ is on $0$ or has an out-neighbour on $0$."
 Stated for every greedy colouring `c` (any sink colour `c0`); `α` is `IsGreedy I.x` and `β` is `IsGreedy I.g`. -/
 theorem lem_2_3_zero_full_proved {W : Type} [Fintype W] [DecidableEq W] (I : Instance W) (hg : 0 < I.g) (c0 : Fin 4)

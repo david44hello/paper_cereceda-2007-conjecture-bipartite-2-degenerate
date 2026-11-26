@@ -1,7 +1,7 @@
 /-
 Cereceda/LB/TextApex.lean — the text's steps on the apices: `J_ℓ` from `H_ℓ`, the fan's apex against `a` and `b`, leaving
-the colour `3`, moves around apex moves, no apex move (short v4.24 l. 190-191, 194, 693-696, 701-704, 712-713, 718-719, 754-757).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+the colour `3`, moves around apex moves, no apex move (the paper, 194, 693-696, 701-704, 712-713, 718-719, 754-757).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 PROOF ROUTE: the splitting and the two apex facts unfold the adjacency of `pathApex`. The fan: a movable apex and its
 new colour are two colours that no path vertex has. `H_ℓ`: the path colours `0, 2, 1, 2, 0, 2, 1, …` leave the colour
@@ -115,7 +115,7 @@ namespace Cereceda
 
 open Finset LBAux TextApexAux
 
-/-- Section 4.2, v4.24 l. 718-719: "We obtain `J_ℓ` from `H_ℓ` by splitting `a` into `a_1` and `a_3`, and `b` into `a_0`
+/-- Section 4.2: "We obtain `J_ℓ` from `H_ℓ` by splitting `a` into `a_1` and `a_3`, and `b` into `a_0`
 and `a_2`, each new vertex keeping every second path neighbour of the old one." Merging `a_1, a_3` into `a = Sum.inr 0`
 and `a_0, a_2` into `b = Sum.inr 1` (`a_j ↦ (j + 1) mod 2`) sends the edges of `J_ℓ` exactly onto the edges of `H_ℓ`; and
 the apices of `J_ℓ` at two path vertices two apart (`v_{i+1}`, `v_{i+3}`, consecutive path neighbours of one old apex)
@@ -157,7 +157,7 @@ theorem sec4_J_from_H_proved (n : ℕ) :
     rw [hkk] at e
     omega
 
-/-- Remark 4.5, v4.24 l. 712-713: "The apex of the fan can move only when the path uses at most two colours, whereas `a`
+/-- Remark 4.5: "The apex of the fan can move only when the path uses at most two colours, whereas `a`
 and `b` can move when the path still uses three". (1) In a proper colouring of the fan (`pathApex n 1`, one apex
 joined to every path vertex) that allows a move of the apex, the path uses at most two colours (it avoids the colour of
 the apex and the new colour). (2) For `ℓ ≥ 3` there is a plain proper colouring of `H_ℓ` whose path uses exactly three
@@ -185,7 +185,7 @@ theorem rem_4_5_fan_apex_proved :
   · exact ⟨threeCol n, threeCol_proper n, fun _ => rfl, threeCol_card n hn, ⟨2, threeCol_move_a n⟩,
       ⟨0, threeCol_move_b n⟩⟩
 
-/-- Section 1, v4.24 l. 190-191: "An additional vertex can leave the colour `3` only if its path neighbours miss one of
+/-- Section 1: "An additional vertex can leave the colour `3` only if its path neighbours miss one of
 the other three colours": if the apex `Sum.inr j` has the colour `3` and can move (to `y`), then some colour `z ≠ 3`
 (namely `y`) is on none of its path neighbours (the path vertices `v_{i+1}` with `f i = j`). -/
 theorem intro_apex_leave3_proved (n k : ℕ) (f : Fin n → Fin k) (c : Fin n ⊕ Fin k → Fin 4) (j : Fin k) (y : Fin 4)
@@ -193,9 +193,9 @@ theorem intro_apex_leave3_proved (n k : ℕ) (f : Fin n → Fin k) (c : Fin n �
     ∃ z : Fin 4, z ≠ 3 ∧ ∀ i, f i = j → c (.inl i) ≠ z :=
   ⟨y, fun e => hm.1 (e.trans h3.symm), fun i hi => hm.2.2 (.inl i) hi⟩
 
-/-- Section 1 (v4.24 l. 194, "order `ℓ²` moves precede the first move of an additional vertex, and as many follow the
-last one") and the proofs of Propositions 4.1 and 4.6 (l. 701 and 704, "at least `(ℓ-5)²/16` moves precede `τ_1`" and
-"follow `τ_2`"; l. 756-757, "at least `q²/16` moves before the first move of a vertex `a_j` and ... at least `q²/16`
+/-- Section 1 (the paper, "order `ℓ²` moves precede the first move of an additional vertex, and as many follow the
+last one") and the proofs of Propositions 4.1 and 4.6 ( and 704, "at least `(ℓ-5)²/16` moves precede `τ_1`" and
+"follow `τ_2`";, "at least `q²/16` moves before the first move of a vertex `a_j` and... at least `q²/16`
 after the last"): along every walk from `σ⁺` to `σ⁻` in `R_4(H_ℓ)` (`ℓ ≥ 5`, `q = ℓ - 5`), resp. `R_4(J_ℓ)` (`ℓ ≥ 29`,
 `q = (ℓ - 29)/4`, so `q²/16 = (ℓ - 29)²/256`), every step `i` at which an apex changes its colour has at least `q²/16`
 steps before it and at least `q²/16` steps after it. -/
@@ -220,7 +220,7 @@ theorem intro_lb_halves_proved :
     rw [hq]
     exact walk_apex_halves (((n : ℝ) - 29) / 4) (by linarith) (by linarith) (flatJ n)
 
-/-- Proof of Proposition 4.1, v4.24 l. 693-696: "If `a` and `b` never move ... Hence at least `(ℓ−2)²/4 > (ℓ−5)²/8` moves
+/-- Proof of Proposition 4.1: "If `a` and `b` never move... Hence at least `(ℓ−2)²/4 > (ℓ−5)²/8` moves
 are needed". For `ℓ ≥ 5` and every walk from `σ⁺` to `σ⁻` in `R_4(H_ℓ)` along which no apex changes its colour: the
 walk has at least `(ℓ² - 1)/4 ≥ (ℓ - 2)²/4` steps (Lean counts the full reversal directly, which gives the larger
 `(ℓ² - 1)/4`), and `(ℓ - 2)²/4 > (ℓ - 5)²/8`. -/
@@ -234,7 +234,7 @@ theorem prop_4_1_no_move_proved (n : ℕ) (hn : 5 ≤ n) (σp σm : (Hgraph n).C
   have hn' : (5 : ℝ) ≤ n := by exact_mod_cast hn
   exact ⟨by nlinarith, walk_no_apex_move p hno, by nlinarith⟩
 
-/-- Proof of Proposition 4.6, v4.24 l. 754-755: "If no `a_j` moves, at least `(ℓ−2)²/4 > (ℓ−29)²/128` moves are needed".
+/-- Proof of Proposition 4.6: "If no `a_j` moves, at least `(ℓ−2)²/4 > (ℓ−29)²/128` moves are needed".
 For `ℓ ≥ 29` and every walk from `σ⁺` to `σ⁻` in `R_4(J_ℓ)` along which no apex changes its colour: the walk has at
 least `(ℓ² - 1)/4 ≥ (ℓ - 2)²/4` steps, and `(ℓ - 2)²/4 > (ℓ - 29)²/128`. -/
 theorem prop_4_6_no_move_proved (n : ℕ) (hn : 29 ≤ n) (σp σm : (Jgraph n).Coloring (Fin 4))

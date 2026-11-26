@@ -1,6 +1,6 @@
 /-
-Cereceda/Bip/Example8.lean — open problem 1 (short v4.24 l. 819-828): the 8-vertex instance where two moves per vertex fail.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/Bip/Example8.lean — open problem 1: the 8-vertex instance where two moves per vertex fail.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 ROUTE (a checked search; the paper cites [G, Remark 34.9] for this claim). A state is a colouring `c` and move counts `k`
 (each at most 2). Along a sequence with at most two moves per vertex, every state is LIVE: a vertex that has made two

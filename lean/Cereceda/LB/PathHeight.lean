@@ -1,6 +1,6 @@
 /-
 Cereceda/LB/PathHeight.lean — plain colourings have path heights; sigma steps.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.LowerBound
 import Cereceda.LB.LowerBounds

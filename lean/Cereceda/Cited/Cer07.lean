@@ -1,10 +1,8 @@
 /-
-Cereceda/Cited/Cer07.lean — the cited statement [Cer07, Theorem 5.22] (used for the claims that the conjecture holds
-for bipartite 2-degenerate graphs for EVERY k ≥ 4, short paper v4.24 l. 39-42, 51-55, 110-111, that it settles d = 1
-(l. 110-111), and that open problem 1 would prove the d = 2 case, l. 817-818).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda, Theorem 5.22. The large-palette result supplies the remaining palette sizes in the title deduction and the degeneracy-one case.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
-SOURCE: L. Cereceda, Mixing graph colourings, PhD thesis, London School of Economics, 2007 ("txt l." = a line of a
+SOURCE (doctoral thesis, UNREFEREED): L. Cereceda, Mixing graph colourings, PhD thesis, London School of Economics, 2007 ("txt l." = a line of a
 plain-text copy of the thesis PDF).
 - Theorem 5.22 (p. 94, txt l. 4508-4509), verbatim: "For a graph G with n vertices and k ≥ 2 deg(G) + 1, the diameter
   of C_k(G) is O(n^2)."
@@ -29,7 +27,7 @@ import Cereceda.Defs.Basic
 namespace Cereceda.Cited
 
 /-- [Cer07, Theorem 5.22], in the weakest form of "O(n²)": a constant for each pair `d`, `k` with `k ≥ 2d + 1`. -/
-axiom cer07_thm522 : ∀ d k : ℕ, 2 * d + 1 ≤ k → 2 ≤ k → ∃ C : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V]
+def Cer07Thm522 : Prop := ∀ d k : ℕ, 2 * d + 1 ≤ k → 2 ≤ k → ∃ C : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj], IsDegenerate G d →
       (recolGraph G k).ediam ≤ ((C * Fintype.card V ^ 2 : ℕ) : ℕ∞)
 

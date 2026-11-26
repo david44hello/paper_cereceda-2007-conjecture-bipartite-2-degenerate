@@ -1,8 +1,6 @@
 /-
-Cereceda/Cited/BJLPP14.lean — the cited statements [BJLPP14, Theorems 8 and 10], used for the claim that semi-false graphs lie in
-class (iii) and for "A bipartite distance-hereditary graph ... Being chordal bipartite, it is semi-false and lies in
-(iii)" (short v4.24 Remark 4.9, l. 790-795, 795-798; OAT graphs land in (iii) through Theorem 10, l. 800-809).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Bonamy, Johnson, Lignos, Patel and Paulusma, Theorems 8 and 10. The formalization uses the inclusion of chordal bipartite graphs in the semi-false class and the colour-density consequence.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 SOURCE (REFEREED): M. Bonamy, M. Johnson, I. Lignos, V. Patel, D. Paulusma, Reconfiguration graphs for vertex
 colourings of chordal and chordal bipartite graphs, J. Comb. Optim. 27 (2014); theorem numbers and lines ("l.") from
@@ -33,11 +31,11 @@ import Cereceda.Defs.ColourDense
 namespace Cereceda.Cited
 
 /-- [BJLPP14, Theorem 8], the inclusion half: every chordal bipartite graph (on one or more vertices) is semi-false. -/
-axiom bjlpp14_thm8 : ∀ {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V),
+def BJLPP14Thm8 : Prop := ∀ {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V),
     IsChordalBipartite G → IsSemiFalse G
 
 /-- [BJLPP14, Theorem 10]: every semi-false graph (on one or more vertices) is `2`-colour-dense. -/
-axiom bjlpp14_thm10 : ∀ {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V),
+def BJLPP14Thm10 : Prop := ∀ {V : Type} [Fintype V] [Nonempty V] (G : SimpleGraph V),
     IsSemiFalse G → IsColourDense 2 G
 
 end Cereceda.Cited

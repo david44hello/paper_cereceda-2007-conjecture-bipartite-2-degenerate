@@ -1,5 +1,5 @@
 # CerecedaLean — Lean formalization of "The Cereceda (2007) conjecture holds for bipartite 2-degenerate graphs"
-# (Dave Goel; short paper v3.90).
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 name = "CerecedaLean"
 version = "0.1.0"
 defaultTargets = ["Cereceda"]

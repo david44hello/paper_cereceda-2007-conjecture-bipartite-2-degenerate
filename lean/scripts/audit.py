@@ -3,6 +3,7 @@
 Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
 Usage: audit.py <core> --oleans scratch|lake
   scratch: scripts/lc.sh oleans first (compile Statements.lean and its imports with lc.sh before); lake: after lake build."""
+import csv
 import os
 import re
 import subprocess
@@ -12,21 +13,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRATCH_OLEAN_ENV = 'LEAN_SCRATCH_OLEAN'
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
-CITED = {'Cereceda.Cited.cer07_thm522', 'Cereceda.Cited.bjlpp14_thm8', 'Cereceda.Cited.bjlpp14_thm10',
-         'Cereceda.Cited.bh22_thm1_quadratic'}
+LITERATURE = {
+    'Cereceda.Cited.Cer07Thm522': 'Cereceda, Theorem 5.22',
+    'Cereceda.Cited.BH22Thm1Quadratic': 'Bousquet–Heinrich, Theorem 1 (quadratic clause)',
+    'Cereceda.Cited.BJLPP14Thm8': 'Bonamy et al., Theorem 8',
+    'Cereceda.Cited.BJLPP14Thm10': 'Bonamy et al., Theorem 10',
+}
 STATEMENTS = 'Cereceda/Paper/Statements.lean'
-
-
-def paper_version():
-    """The paper version the rows cite, from the line "PAPER VERSION: vX.YY" of the Statements header."""
-    found = re.findall(r'^PAPER VERSION: (v\d+\.\d+)\b', (ROOT / STATEMENTS).read_text(), re.M)
-    if len(found) != 1:
-        raise SystemExit(f'{STATEMENTS} must have exactly one line "PAPER VERSION: vX.YY" (found {len(found)})')
-    return found[0]
-
-
-def refs_pattern(version):
-    return re.compile(rf'{re.escape(version)} l\. (\d+(?:-\d+)?(?:(?:, | and )(?:l\. )?\d+(?:-\d+)?)*)')
 
 
 def claim_names():
@@ -42,7 +35,7 @@ def docstring_of(src, start):
     return src[begin:end] if begin != -1 and between in ('', 'open Classical in') else ''
 
 
-GIVEN = re.compile(r'GIVEN NOT-FORMALIZED INPUT: ([^.]*)\.')
+GIVEN = re.compile(r'GIVEN NOT-FORMALIZED INPUT: (.*?)\.\s*$')
 
 
 def given_inputs():
@@ -56,17 +49,22 @@ def given_inputs():
     return given
 
 
-def paper_column(version):
-    """Claim -> its lines in the paper version cited, or None for a Lean-only row (no line of that version)."""
-    src = (ROOT / STATEMENTS).read_text()
-    column = {}
-    for m in re.finditer(r'^theorem (\S+)', src, re.M):
-        doc = ' '.join(docstring_of(src, m.start()).split())
-        if f'not in {version}' in doc:
-            raise SystemExit(f'{m.group(1)}: its docstring says "not in {version}"; rows of claims not in the paper are deleted')
-        refs = refs_pattern(version).findall(doc)
-        column[m.group(1)] = 'l. ' + '; '.join(refs) if refs else None
-    return column
+def edition_map(names):
+    """Read one current-edition source range for each public statement."""
+    with (ROOT / 'CLAIM_MAP.tsv').open() as f:
+        rows = list(csv.DictReader(f, delimiter='\t'))
+    if [row['declaration'] for row in rows] != names:
+        raise SystemExit('CLAIM_MAP.tsv must list every public statement once in source order')
+    editions = {row['edition'] for row in rows}
+    if len(editions) != 1:
+        raise SystemExit('CLAIM_MAP.tsv must name one frozen edition')
+    paper = {}
+    for row in rows:
+        spans = row['short_tex_lines']
+        if spans and not re.fullmatch(r'\d+(?:-\d+)?(?:, \d+(?:-\d+)?)*', spans):
+            raise SystemExit(f"Invalid source range for {row['declaration']}: {spans}")
+        paper[row['declaration']] = 'l. ' + spans if spans else None
+    return editions.pop(), paper
 
 
 def search_path(mode):
@@ -79,9 +77,27 @@ def search_path(mode):
     return lean_path
 
 
+PREMISE_PROBE = '''
+open Lean Elab Command
+private def citedBinders : Expr → List Name
+  | .forallE _ domain body _ =>
+    let rest := citedBinders body
+    match domain.getAppFn with
+    | .const name _ => if (`Cereceda.Cited).isPrefixOf name then name :: rest else rest
+    | _ => rest
+  | _ => []
+
+private def recordInputs (name : Name) : CommandElabM Unit := do
+  let some ci := (← getEnv).find? name | throwError "unknown theorem {name}"
+  let inputs := (citedBinders ci.type).map Name.toString
+  logInfo m!"LITERATURE|{name}|{String.intercalate "," inputs}|END"
+'''
+
+
 def run_probe(core, names, mode):
     probe = ROOT / 'scripts' / 'AuditProbe.lean'
-    probe.write_text('import Cereceda.Paper.Statements\n' + ''.join(f'#print axioms Cereceda.{nm}\n' for nm in names))
+    commands = ''.join(f'#print axioms Cereceda.{nm}\nrun_cmd recordInputs `Cereceda.{nm}\n' for nm in names)
+    probe.write_text('import Cereceda.Paper.Statements\n' + PREMISE_PROBE + commands)
     env = {'LEAN_PATH': search_path(mode), 'LEAN_NUM_THREADS': '1', 'PATH': '/usr/bin:/bin:' + str(Path.home() / '.elan/bin')}
     out = subprocess.run(['nice', '-n', '19', 'taskset', '-c', str(core), 'lean', str(probe)], cwd=ROOT,
                          capture_output=True, text=True, env=env)
@@ -105,8 +121,6 @@ def classify(text, names):
             status[nm] = ('OPEN', axs)
         elif axs <= STD:
             status[nm] = ('PROVED', axs)
-        elif axs <= STD | CITED:
-            status[nm] = ('PROVED-FROM-CITED', axs)
         else:
             status[nm] = ('VIOLATION', axs)
     return status
@@ -120,19 +134,24 @@ def count_line(label, rows):
     return f'{label}: ' + ' / '.join(f'{k} {counts[k]}' for k in KINDS) + f' (of {len(rows)})'
 
 
-def mark_given(status):
-    """A proved row with a GIVEN line becomes PROVED-GIVEN-INPUT (its inputs are shown with its axioms)."""
-    given = given_inputs()
-    for nm, (st, axs) in list(status.items()):
-        if nm in given and st in ('PROVED', 'PROVED-FROM-CITED'):
-            status[nm] = ('PROVED-GIVEN-INPUT', axs | {f'GIVEN: {given[nm]}'})
+def mark_given(status, text):
+    """Combine the named literature binders in the elaborated types with the paper's planar premises."""
+    planar = given_inputs()
+    records = re.findall(r'LITERATURE\|Cereceda\.(\w+)\|([^|\n]*)\|END', text)
+    if [nm for nm, _ in records] != list(status):
+        raise SystemExit('missing, duplicated or out-of-order literature premise record')
+    for nm, raw in records:
+        labels = [LITERATURE[key] for key in raw.split(',') if key]
+        if nm in planar:
+            labels.append(planar[nm])
+        st, axioms = status[nm]
+        if labels and st == 'PROVED':
+            status[nm] = ('PROVED-GIVEN-INPUT', axioms | {'GIVEN: ' + '; '.join(labels)})
     return status
 
 
 def write_report(status):
-    version = paper_version()
-    status = mark_given(status)
-    paper = paper_column(version)
+    version, paper = edition_map(list(status))
     claims = {nm: v for nm, v in status.items() if paper[nm]}
     lean_only = {nm: v for nm, v in status.items() if not paper[nm]}
     lines = ['# AUDIT — Cereceda, generated by scripts/audit.py from `#print axioms`', '',
@@ -148,8 +167,8 @@ def main():
     if len(sys.argv) != 4 or sys.argv[2] != '--oleans' or sys.argv[3] not in ('scratch', 'lake'):
         raise SystemExit('usage: audit.py <core> --oleans scratch|lake')
     names = claim_names()
-    status = classify(run_probe(int(sys.argv[1]), names, sys.argv[3]), names)
-    write_report(status)
+    transcript = run_probe(int(sys.argv[1]), names, sys.argv[3])
+    write_report(mark_given(classify(transcript, names), transcript))
 
 
 if __name__ == '__main__':

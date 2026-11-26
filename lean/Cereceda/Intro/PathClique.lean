@@ -1,7 +1,7 @@
 /-
 Cereceda/Intro/PathClique.lean — the path joined to a clique on `d - 1` vertices is `d`-degenerate, and for `d = 2` it
-is the fan (short v4.24 l. 112-113).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+is the fan.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 PROOF ROUTE: the order `v_1, …, v_n`, then the clique. A path vertex has its later neighbours among the next path
 vertex and the `d - 1` clique vertices (at most `d`); a clique vertex has its later neighbours among the clique
@@ -61,7 +61,7 @@ namespace Cereceda
 
 open PathCliqueAux
 
-/-- Section 1, v4.24 l. 112-113: the path joined to every vertex of a clique on `d - 1` vertices "is `d`-degenerate"
+/-- Section 1: the path joined to every vertex of a clique on `d - 1` vertices "is `d`-degenerate"
 (for every `d ≥ 1` and every number `n` of path vertices), and for `d = 2` (a clique on one vertex) it is the fan
 `pathApex n 1 (fun _ => 0)` of `intro_fans`. -/
 theorem intro_path_clique_proved : (∀ n d : ℕ, 1 ≤ d → IsDegenerate (pathClique n (d - 1)) d) ∧

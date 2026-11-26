@@ -1,7 +1,7 @@
 /-
 Facts.lean — basic facts about the graphs H_n and J_n (paper Section 4): vertex and edge counts, the two sides,
 orders with at most two later neighbours, not 1-degenerate; and three general graph facts.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 PROOF ROUTE: everything about `H_n` and `J_n` is proved once for the general `pathApex n k f`. Edges: an explicit
 injective list `edgeOf` of the `n - 1` path edges and the `n` apex edges, whose image is the edge set. Orders: a

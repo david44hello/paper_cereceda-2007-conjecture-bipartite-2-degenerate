@@ -1,6 +1,6 @@
 /-
-Cereceda/Setting/CaseASteps.lean — proof of Lemma 2.3: F is a forest; T is reached from s by child arcs (short v4.24 l. 342-359).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/Setting/CaseASteps.lean — proof of Lemma 2.3: F is a forest; T is reached from s by child arcs.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 Proof plan. (A) On a cycle of `F`, take the vertex `w` of largest rank and rotate the cycle to start at `w`. The second
 and the penultimate vertices of the cycle are distinct neighbours of `w` in `F` of smaller rank, hence out-neighbours of
@@ -53,7 +53,7 @@ lemma child_walk (hc : I.IsGreedy c0 c) {u v : W} (q : (I.fGraph c).Walk u v) :
 
 end CaseASteps
 
-/-- Proof of Lemma 2.3, short v4.24 l. 342-343: "Thus `F` induces a forest in which each vertex has at most one parent
+/-- Proof of Lemma 2.3: "Thus `F` induces a forest in which each vertex has at most one parent
 (an out-neighbour in `F`), since on a cycle in `F` the vertex that comes last in the instance order would have both its
 neighbours on the cycle as out-neighbours in `F`." -/
 theorem lem_2_3_forest_proved {W : Type} [Fintype W] [DecidableEq W] (I : Instance W) (c0 : Fin 4) (c : W → Fin 4)
@@ -71,7 +71,7 @@ theorem lem_2_3_forest_proved {W : Type} [Fintype W] [DecidableEq W] (I : Instan
     (CaseASteps.mem_filter_of_adj_rank ha (hle _ (SimpleGraph.Walk.getVert_mem_support _ _))) _
     (CaseASteps.mem_filter_of_adj_rank hb.symm (hle _ (SimpleGraph.Walk.getVert_mem_support _ _))))
 
-/-- Proof of Lemma 2.3, short v4.24 l. 357-359: "As a tree, `T` has `|T| - 1` edges, each joining a vertex to its
+/-- Proof of Lemma 2.3: "As a tree, `T` has `|T| - 1` edges, each joining a vertex to its
 parent. Since each vertex has at most one parent, the sink `s` is the only vertex of `T` without one. Every other vertex
 of `T` is reached from `s` by passing repeatedly from a vertex to one of its children" (`T` = the vertices reachable
 from the sink in `F`). -/

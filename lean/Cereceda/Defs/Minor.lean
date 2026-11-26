@@ -1,13 +1,13 @@
 /-
 Cereceda/Defs/Minor.lean — graph minors by minor models (branch sets), and the four branch sets of `J_ℓ` named in
-Remark 4.8 (i) (short v4.24 l. 763-765).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Remark 4.8 (i).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 TRUST SURFACE. Mathlib has no graph minors. We use the standard definition by minor models: `G` has `H` as a minor
 exactly when `G` has pairwise disjoint, nonempty vertex sets `B x`, one for each vertex `x` of `H` (the branch sets),
 each inducing a connected subgraph of `G`, with an edge of `G` between `B x` and `B y` for every edge `x y` of `H`.
 (Contracting each `B x` to one vertex and deleting the other vertices and edges then gives `H`.) Remark 4.8 (i) uses
-exactly this form: "the sets ... are disjoint, each induces a connected subgraph, and any two of them are joined by an
+exactly this form: "the sets... are disjoint, each induces a connected subgraph, and any two of them are joined by an
 edge".
 -/
 import Cereceda.Defs.LowerBound
@@ -26,7 +26,7 @@ structure IsMinorModel {V W : Type} (H : SimpleGraph W) (G : SimpleGraph V) (B :
 def HasMinor {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=
   ∃ B : W → Set V, IsMinorModel H G B
 
-/-- The branch sets of the `K_4` minor of `J_n` in Remark 4.8 (i) (v4.24 l. 763-765): `{a_1, v_1, v_9, v_10, v_11}`,
+/-- The branch sets of the `K_4` minor of `J_n` in Remark 4.8 (i): `{a_1, v_1, v_9, v_10, v_11}`,
 `{a_2, v_2}`, `{a_3, v_3}` and `{a_0, v_4, …, v_8}`, as `Jbranch n 0`, …, `Jbranch n 3`. As in `Jgraph`, the path
 vertex `v_i` is `Sum.inl` of the 0-based index `i - 1`, and `a_j` is `Sum.inr j`. -/
 def Jbranch (n : ℕ) (x : Fin 4) : Set (Fin n ⊕ Fin 4) :=

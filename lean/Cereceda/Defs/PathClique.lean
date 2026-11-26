@@ -1,16 +1,16 @@
 /-
 Cereceda/Defs/PathClique.lean — the graph of Section 1 that shows the order `n²` is best possible: a path joined to
-every vertex of a clique (short v4.24 l. 112-113).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+every vertex of a clique.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
-TRUST SURFACE: read against short v4.24 l. 112-113. Lean's `n` is the number of path vertices, `k` the number of
-clique vertices (the paper's `d - 1`). INDEXING: the path vertex `Sum.inl i` (`i : Fin n`, 0-based) is `v_{i+1}`.
+TRUST SURFACE: read against the paper. Lean's `n` is the number of path vertices, `k` the number of
+clique vertices (the paper's `d - 1`). INDEXING: the path vertex `Sum.inl i` (`i: Fin n`, 0-based) is `v_{i+1}`.
 -/
 import Cereceda.Defs.Basic
 
 namespace Cereceda
 
-/-- The graph of v4.24 l. 112-113: "Take a path and join every vertex of a clique on `d−1` vertices to every vertex of
+/-- The graph of the paper: "Take a path and join every vertex of a clique on `d−1` vertices to every vertex of
 the path (for `d = 2`, a fan)". The path is `v_1 ⋯ v_n` (`Sum.inl i`), the clique has the `k` vertices `Sum.inr a`
 (`k = d - 1`); every clique vertex is joined to every path vertex, and the clique vertices are pairwise adjacent. -/
 def pathClique (n k : ℕ) : SimpleGraph (Fin n ⊕ Fin k) where

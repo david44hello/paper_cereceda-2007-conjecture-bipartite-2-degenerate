@@ -1,6 +1,6 @@
 /-
-Cereceda/LB/GirthJ.lean — the graph `J_n` (n ≥ 5) has girth exactly six (paper Section 4.2, short v4.24 l. 721-726).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/LB/GirthJ.lean — the graph `J_n` (n ≥ 5) has girth exactly six (paper Section 4.2).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 PROOF ROUTE: `≤ 6` from the 6-cycle a_1 v_1 v_2 v_3 v_4 v_5 a_1. `≥ 6`: `sideJ` is a proper 2-colouring, so every
 closed walk has even length; a cycle has length ≥ 3, hence ≥ 4; a 4-cycle u0 u1 u2 u3 would give the two different

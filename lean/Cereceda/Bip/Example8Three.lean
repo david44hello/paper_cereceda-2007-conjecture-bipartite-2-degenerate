@@ -1,7 +1,7 @@
 /-
-Cereceda/Bip/Example8Three.lean — the instance `ex8` of open problem 1 (short v4.24 l. 819-828): a 13-move sequence from
-α to β in which one vertex moves three times and every other vertex at most twice (not stated in v4.24).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/Bip/Example8Three.lean — the instance `ex8` of open problem 1: a 13-move sequence from
+α to β in which one vertex moves three times and every other vertex at most twice (not stated in the paper).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Example8
 import Cereceda.Bip.Example8

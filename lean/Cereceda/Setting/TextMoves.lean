@@ -1,11 +1,11 @@
 /-
 Cereceda/Setting/TextMoves.lean — six steps of the text on moves and cones: a move changes a height by `±2` at the moved vertex
-only (short v4.24 l. 303-304); in Lemma 2.4 the root moves at most once, and then directly to its target colour
-(l. 316-317); recolouring a cone keeps every vertex outside it greedy (l. 134-135); the sweep makes at most `n(n+1)`
-moves and ends at the colouring in which every vertex is greedy (l. 164-165); a neighbour of a cone vertex outside the
-cone is an out-neighbour (l. 260-261); a cone vertex other than `v_t` keeps two more colours than it has
-out-neighbours in the cone (l. 261-262).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+only; in Lemma 2.4 the root moves at most once, and then directly to its target colour
+recolouring a cone keeps every vertex outside it greedy; the sweep makes at most `n(n+1)`
+moves and ends at the colouring in which every vertex is greedy; a neighbour of a cone vertex outside the
+cone is an out-neighbour; a cone vertex other than `v_t` keeps two more colours than it has
+out-neighbours in the cone.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Basic
 import Cereceda.Defs.Instance
@@ -74,7 +74,7 @@ end TextMoves
 
 open TextMoves
 
-/-- Section 2, v4.24 l. 303-304: "A move changes the current height function by `±2` at the moved vertex only. (In a
+/-- Section 2: "A move changes the current height function by `±2` at the moved vertex only. (In a
 `3`-colouring of a tree, a vertex can be recoloured only when all its neighbours have the same colour, and then its
 height changes by `±2`.)" Stated for any graph `T` (not only trees): if `c` uses the colours `1, 2, 3`, `h` is a height
 of `c` and the move `(v, y)` with the lists `{1,2,3}` is legal, then all neighbours of `v` have the same colour, and
@@ -125,7 +125,7 @@ theorem sec2_tree_move_proved {W : Type} [DecidableEq W] (T : SimpleGraph W) (c 
   · exact Or.inl (by ring)
   · exact Or.inr (by ring)
 
-/-- Lemma 2.4, v4.24 l. 316-317: "The condition on `E(r)` makes `r`, which may have fewer than three allowed colours,
+/-- Lemma 2.4: "The condition on `E(r)` makes `r`, which may have fewer than three allowed colours,
 move at most once, and then directly to `c'(r)`." With the hypotheses of Lemma 2.4 (`lem_2_4`) and `|P| ≤ 2`, the
 sequence of Lemma 2.4 moves every vertex `v` exactly `|E v|/2` times, moves `r` at most once, and every move of `r`
 goes to `c'(r)`. -/
@@ -143,11 +143,11 @@ theorem lem_2_4_root_once_proved {W : Type} [Fintype W] [DecidableEq W] (T : Sim
     omega
   exact ⟨ms, hs, hmv, h1, move_to_final T _ ms c c' r hs h1⟩
 
-/-- Section 1 (outline), v4.24 l. 134-135: "Since no vertex outside the cone has a later neighbour in it, recolouring
+/-- Section 1 (outline), the paper: "Since no vertex outside the cone has a later neighbour in it, recolouring
 the cone cannot make a vertex outside it non-greedy." No later neighbour of a vertex outside the cone of `w` lies in
 the cone; and if two colourings agree outside the cone, a vertex outside the cone that is greedy (has the least colour
 that none of its later neighbours has) in the first is greedy in the second. The first part is also the reason in
-Section 2, l. 260-261: "A vertex of `C_t` has no other neighbours outside `C_t`, since a vertex with an arc into `C_t`
+Section 2: "A vertex of `C_t` has no other neighbours outside `C_t`, since a vertex with an arc into `C_t`
 lies in `C_t`" (the claim itself: `sec2_cone_outside_nbrs_proved`). -/
 theorem intro_outside_cone_proved {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {n : ℕ} (ρ : V ≃ Fin n) (w : V) :
@@ -165,7 +165,7 @@ theorem intro_outside_cone_proved {V : Type} [Fintype V] [DecidableEq V] (G : Si
   rw [himg, hd u hu]
   exact hgr
 
-/-- Section 2, v4.24 l. 260-261: "A vertex of `C_t` has no other neighbours outside `C_t`, since a vertex with an arc
+/-- Section 2: "A vertex of `C_t` has no other neighbours outside `C_t`, since a vertex with an arc
 into `C_t` lies in `C_t`." A vertex with an arc into the cone of `w` lies in the cone (`Sweep.mem_cone_of_arc`), so a
 neighbour of a cone vertex outside the cone is one of its later neighbours (`Sweep.lt_of_adj_mem_cone`). -/
 theorem sec2_cone_outside_nbrs_proved {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -177,7 +177,7 @@ theorem sec2_cone_outside_nbrs_proved {V : Type} [Fintype V] [DecidableEq V] (G 
     exact Sweep.mem_cone_of_arc hadj hlt hb (hlt.le.trans (le_of_mem_cone hb))
   · exact Sweep.mem_laterNbrs.2 ⟨huv, Sweep.lt_of_adj_mem_cone huv hu hv⟩
 
-/-- Section 2, v4.24 l. 261-262: "As every vertex has at most two out-neighbours and there are four colours, every
+/-- Section 2: "As every vertex has at most two out-neighbours and there are four colours, every
 vertex of `C_t` other than `v_t` keeps at least two more colours than it has out-neighbours inside `C_t`." The colours
 kept are those of no later neighbour outside the cone of `w` (`w = v_t`). Read off from `Sweep.coneL_card`, the list
 condition of the cone instance in the proof of Lemma 2.5: the list of a vertex `u ≠ w` is this set, and the
@@ -205,7 +205,7 @@ theorem sec2_cone_lists_proved {V : Type} [Fintype V] [DecidableEq V] (G : Simpl
   rw [hL] at hcard
   omega
 
-/-- Section 1 (outline), v4.24 l. 164-165: "As the cone of `v_t` has at most `t` vertices, the sweep makes at most
+/-- Section 1 (outline), the paper: "As the cone of `v_t` has at most `t` vertices, the sweep makes at most
 `2(1 + 2 + ⋯ + n) = n(n+1)` moves. It ends at the colouring in which every vertex is greedy." For a bipartite `G`
 with a degeneracy ordering `ρ` (`ρ v_t = t - 1`): `|C_t| ≤ t`, `2 ∑_t |C_t| ≤ n(n+1)`, and from every colouring the
 sweep (Lemma 2.5 with `λ = 2` and Theorem 3.1 in every cone) reaches, within `n(n+1)` moves, a colouring in which every

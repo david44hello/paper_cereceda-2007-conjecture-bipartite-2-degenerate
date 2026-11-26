@@ -1,7 +1,7 @@
 /-
 Cereceda/Setting/Small.lean — small Section 2 claims (cones, greedy, sequences, sweep's gamma), and two facts of the
-proof of Theorem 1.2 (short v4.24 l. 584-585: the cone instances are single-sink, and bipartite when `G` is).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+proof of Theorem 1.2 (the paper: the cone instances are single-sink, and bipartite when `G` is).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Basic
 import Cereceda.Defs.Instance

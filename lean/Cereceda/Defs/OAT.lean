@@ -1,8 +1,8 @@
 /-
-Cereceda/Defs/OAT.lean — the OAT graphs of Biedl, Lubiw and Merkel [BLM21] (short v4.24 l. 229 and, in Remark 4.9,
-l. 800-802): built from single vertices by disjoint unions, joins, adding a vertex u with N(u) ⊆ N(v), and
+Cereceda/Defs/OAT.lean — the OAT graphs of Biedl, Lubiw and Merkel [BLM21] (the paper and, in Remark 4.9,
+): built from single vertices by disjoint unions, joins, adding a vertex u with N(u) ⊆ N(v), and
 attaching a clique to a vertex.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Classes
 
@@ -12,7 +12,7 @@ open SimpleGraph
 
 /-! ### The OAT operations -/
 
-/-- The join of `G` and `H`: their disjoint union plus every edge between them (v4.24 l. 800-801). -/
+/-- The join of `G` and `H`: their disjoint union plus every edge between them. -/
 def joinGraph {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V ⊕ W) where
   Adj
     | Sum.inl a, Sum.inl a' => G.Adj a a'
@@ -66,7 +66,7 @@ def attachClique {V : Type} (G : SimpleGraph V) (v : V) (k : ℕ) : SimpleGraph 
     · exact G.irrefl h
     · exact h rfl⟩
 
-/-- OAT graphs (v4.24 l. 800-802, after [BLM21, Def. 1]): built from single vertices by disjoint unions, joins, adding a
+/-- OAT graphs (the paper, after [BLM21, Def. 1]): built from single vertices by disjoint unions, joins, adding a
 vertex `u` with `N(u) ⊆ N(v)` for an existing vertex `v`, and attaching a clique to a vertex; closed under isomorphism. -/
 inductive IsOAT : {V : Type} → SimpleGraph V → Prop
   | single : IsOAT (⊥ : SimpleGraph Unit)

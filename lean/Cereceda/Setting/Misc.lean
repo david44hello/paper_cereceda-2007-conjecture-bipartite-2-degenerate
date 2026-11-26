@@ -1,7 +1,7 @@
 /-
 Cereceda/Setting/Misc.lean — small claims: Grundy number is a maximum, five colours, two out-neighbours -> full list,
 limits.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Intro
 import Cereceda.Defs.Instance

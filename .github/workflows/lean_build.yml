@@ -11,7 +11,7 @@ on:
 
 jobs:
   find-projects:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       projects: ${{ steps.find.outputs.projects }}
     steps:
@@ -30,7 +30,7 @@ jobs:
       matrix:
         project: ${{ fromJSON(needs.find-projects.outputs.projects) }}
     name: ${{ matrix.project }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

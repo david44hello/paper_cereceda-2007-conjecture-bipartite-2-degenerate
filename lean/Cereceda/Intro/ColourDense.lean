@@ -1,7 +1,7 @@
 /-
-Cereceda/Intro/ColourDense.lean — class (iii) of Section 1 (short v4.24): the 2-colour-dense graphs are 3-colour-dense
-(Remark 4.9, l. 790-791).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/Intro/ColourDense.lean — class (iii) of Section 1: the 2-colour-dense graphs are 3-colour-dense
+(Remark 4.9).
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.ColourDense
 import Cereceda.Intro.SemiFalse
@@ -10,7 +10,7 @@ namespace Cereceda
 
 namespace ColourDense
 
-/-! ### The 2-colour-dense graphs are 3-colour-dense (v4.24 l. 790-791) -/
+/-! ### The 2-colour-dense graphs are 3-colour-dense  -/
 
 theorem _root_.Cereceda.colourDense_two_three_proved {V : Type} (G : SimpleGraph V) : IsColourDense 2 G → IsColourDense 3 G := by
   intro h

@@ -1,9 +1,9 @@
 /-
 Cereceda/LB/LowerBounds.lean — Propositions 4.1 (prop:LBH) and 4.6 (prop:LB6) of the paper (short version,
 Section 4): every walk from σ⁺ to σ⁻ in R_4 is long.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
-Route = the paper's (short v4.24 l. 690-705 and 753-757), except in the case where no apex moves. Along a walk, as long
+Route = the paper's, except in the case where no apex moves. Along a walk, as long
 as all colourings are plain, Lemma 4.2 carries a height function, and each move changes `∑ |h_t - h_0|` by at most `2`.
 If no apex ever moves, the height goes from all steps `+1` to all steps `-1`; Lean counts this full reversal directly
 (cost `(n²-1)/2`), where the paper applies Lemma 4.4 with `q = 2ℓ - 4` (cost `(ℓ-2)²/2`, smaller). Otherwise, just before the first apex move the colouring is
@@ -212,7 +212,7 @@ theorem walk_no_apex_move (p : (recolGraph (pathApex n k f) 4).Walk (sigmaPlusCo
   have hR : ((n : ℝ) ^ 2 - 1) ≤ 4 * (L : ℝ) := by exact_mod_cast hZ
   linarith
 
-/-- The forward part of Propositions 4.1 and 4.6 (v4.24 l. 697-701 and 756). `hflat` as in `walk_lower_bound`. If the
+/-- The forward part of Propositions 4.1 and 4.6 (the paper and 756). `hflat` as in `walk_lower_bound`. If the
 colouring at position `t` of a walk from σ⁺ to σ⁻ is not plain, then at least `q²/16` moves come before position
 `t - 1`: all colourings before the first colouring that is not plain are plain, the last of them allows an apex move,
 so it is flat, and Lemma 4.4 gives `q²/8 ≤ ∑ |h - h_0| ≤ 2·(moves before it)`. -/
@@ -258,7 +258,7 @@ theorem walk_before_nonplain (q : ℝ) (hq : 0 ≤ q) (hqn : q / 4 + 1 ≤ (n : 
   have hmono : ((t1 - 1 : ℕ) : ℝ) ≤ ((t - 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : t1 - 1 ≤ t - 1)
   linarith
 
-/-- The backward part of Propositions 4.1 and 4.6 (v4.24 l. 701-704 and 756-757). `hflat` as in `walk_lower_bound`. If
+/-- The backward part of Propositions 4.1 and 4.6. `hflat` as in `walk_lower_bound`. If
 the colouring at position `t` of a walk from σ⁺ to σ⁻ is not plain, then at least `q²/16` moves come after position
 `t + 1`: read the walk backwards from σ⁻ (height `i ↦ -i`) up to the last colouring that is not plain, and apply the
 mirror form of Lemma 4.4. -/
@@ -309,7 +309,7 @@ theorem walk_after_nonplain (q : ℝ) (hq : 0 ≤ q) (hqn : q / 4 + 1 ≤ (n : �
   linarith
 
 /-- Every move of an apex along a walk from σ⁺ to σ⁻ has at least `q²/16` moves before it and at least `q²/16` after it
-(v4.24 l. 701 and 704, "at least `(ℓ-5)²/16` moves precede `τ_1`" and "follow `τ_2`"; l. 756-757 for `J_ℓ`). `hflat`
+(the paper and 704, "at least `(ℓ-5)²/16` moves precede `τ_1`" and "follow `τ_2`";  for `J_ℓ`). `hflat`
 as in `walk_lower_bound`. At the step `i` (from position `i` to `i + 1`) one of the two colourings is not plain. -/
 theorem walk_apex_halves (q : ℝ) (hq : 0 ≤ q) (hqn : q / 4 + 1 ≤ (n : ℝ) / 2)
     (hflat : ∀ c : Fin n ⊕ Fin k → Fin 4, IsProperFn (pathApex n k f) c → IsPlain c →
@@ -372,7 +372,7 @@ namespace Cereceda
 
 open Finset LBAux
 
-/-- **Proposition 4.1 (prop:LBH)** (v4.24 l. 631-635), with connectivity of `R_4(H_n)` (from Theorem 1.2) as the
+/-- **Proposition 4.1 (prop:LBH)**, with connectivity of `R_4(H_n)` (from Theorem 1.2) as the
 hypothesis `hfin` for the `diam` part. -/
 theorem prop_4_1_proved (n : ℕ) (hn : 5 ≤ n) (hfin : (recolGraph (Hgraph n) 4).ediam ≠ ⊤) :
     (∃ σp σm : (Hgraph n).Coloring (Fin 4), ⇑σp = sigmaPlus n 2 ∧ ⇑σm = sigmaMinus n 2 ∧
@@ -393,7 +393,7 @@ theorem prop_4_1_proved (n : ℕ) (hn : 5 ≤ n) (hfin : (recolGraph (Hgraph n) 
   rw [e]
   exact diam_ge_of_walks _ _ _ hwalk hfin
 
-/-- **Proposition 4.6 (prop:LB6)** (v4.24 l. 729-731), with connectivity of `R_4(J_n)` (from Theorem 1.2) as the
+/-- **Proposition 4.6 (prop:LB6)**, with connectivity of `R_4(J_n)` (from Theorem 1.2) as the
 hypothesis `hfin` for the `diam` part. -/
 theorem prop_4_6_proved (n : ℕ) (hn : 29 ≤ n) (hfin : (recolGraph (Jgraph n) 4).ediam ≠ ⊤) :
     (∃ σp σm : (Jgraph n).Coloring (Fin 4), ⇑σp = sigmaPlus n 4 ∧ ⇑σm = sigmaMinus n 4 ∧

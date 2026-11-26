@@ -1,9 +1,9 @@
 /-
-Cereceda/Bip/Triangle.lean — proofs of the rows of Remark 3.9 (short v4.24 l. 567-579), a consequence of Lemma 3.5 on
-joiners, leavers and fixed vertices by side (short v4.24 l. 484-493), open problems 1-2 (short v4.24: 5-cycle, l. 827; 6-cycles and girth, l. 831-835) and
-Propositions 4.1 / 4.6 in the vertex count (l. 626, 634, 718, 731) (`*_proved`; the vertex forms take the finiteness of
+Cereceda/Bip/Triangle.lean — proofs of the rows of Remark 3.9, a consequence of Lemma 3.5 on
+joiners, leavers and fixed vertices by side, open problems 1-2 (the paper: 5-cycle; 6-cycles and girth) and
+Propositions 4.1 / 4.6 in the vertex count (634, 718, 731) (`*_proved`; the vertex forms take the finiteness of
 the diameter, which Statements supplies from Theorem 1.2, as `prop_4_1_proved` does).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Triangle
 import Cereceda.Defs.Bipartite
@@ -62,7 +62,7 @@ theorem notBipartite : ¬ tri.graph.IsBipartite := by
     fin_cases a <;> fin_cases b <;> fin_cases c <;> simp_all
   exact key _ _ _ e12 e23 e13
 
-/-- The paper's argument (v4.24 l. 572-574): a colouring with `μ ≥ α`, `μ ≥ β`, `μ(s) = x` and `μ(u₁) ≠ μ(s)` has
+/-- The paper's argument: a colouring with `μ ≥ α`, `μ ≥ β`, `μ(s) = x` and `μ(u₁) ≠ μ(s)` has
 `μ(u₁) ≥ 1`, `μ(u₁) ≠ 1` and `μ(u₂), μ(u₃) ≥ 2`, so it uses only `2` and `3` on the triangle. -/
 theorem mu_forced (μ : Fin 4 → Fin 4) (ha : ∀ v, alphaT v ≤ μ v) (hb : ∀ v, betaT v ≤ μ v)
     (hs : μ tri.sink = tri.x) (hne : μ 1 ≠ μ tri.sink) :
@@ -79,7 +79,7 @@ theorem mu_forced (μ : Fin 4 → Fin 4) (ha : ∀ v, alphaT v ≤ μ v) (hb : �
     decide
   exact key (μ 0) (μ 1) (μ 2) (μ 3) hs' hne' b1 b2 a3
 
-/-- No colouring as in Lemma 3.4 (v4.24 l. 572-574): it would colour the triangle with the two colours `2` and `3`. -/
+/-- No colouring as in Lemma 3.4: it would colour the triangle with the two colours `2` and `3`. -/
 theorem no_mu : ¬ ∃ μ : Fin 4 → Fin 4, IsProperFn tri.graph μ ∧ (∀ v, μ v ∈ tri.L v) ∧ (∀ v, alphaT v ≤ μ v) ∧
     (∀ v, betaT v ≤ μ v) ∧ μ tri.sink = tri.x := by
   rintro ⟨μ, hp, -, hα, hβ, hs⟩

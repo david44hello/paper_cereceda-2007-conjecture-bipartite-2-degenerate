@@ -1,6 +1,6 @@
 /-
 Cereceda/Intro/Subdivision.lean — once-subdivided graphs: bipartite, 2-degenerate, Grundy <= 3; treewidth of subdivided K_m.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Basic
 import Cereceda.Defs.Intro

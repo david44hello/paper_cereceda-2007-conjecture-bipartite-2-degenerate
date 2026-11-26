@@ -1,7 +1,7 @@
 /-
 Cereceda/LB/PathCore.lean — path-level cores of Lemmas 4.2 (lem:h1), 4.3 (lem:flat), 4.7 (lem:flat4) and of the
 first case of Proposition 4.1 of the paper (short version; Section 4). Imports Mathlib only; no paper definitions.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 Encoding-free form. A path v_1 … v_n is read 0-based (position i is v_{i+1}). `col i : ZMod 3` is the residue of the
 colour of position i (in a plain colouring the path uses only 0, 1, 2, so residue = colour). A height `h : ℕ → ℤ` moves
@@ -308,7 +308,7 @@ theorem move_height (hs : StepHeight n col h) (col' : ℕ → ZMod 3) (i : ℕ) 
     simp only [e1, ↓reduceIte, hsame (i + 1) e1]
     exact hvr hR
 
-/-- A change of one value by `2` changes `∑_{j<n} |h j - r j|` by at most `2` (paper, proof of Prop. 4.1, v4.24 l. 693: "Each move
+/-- A change of one value by `2` changes `∑_{j<n} |h j - r j|` by at most `2` (paper, proof of Prop. 4.1: "Each move
 thus changes `∑_i |h_j(i) - h_0(i)|` by at most `2`"). -/
 theorem l1_step (r h h' : ℕ → ℤ) (i : ℕ) (hh : ∀ j, j ≠ i → h' j = h j) (hv : |h' i - h i| = 2) :
     ∑ j ∈ Finset.range n, |h' j - r j| ≤ ∑ j ∈ Finset.range n, |h j - r j| + 2 := by

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Cereceda.Challenge.Statements",
+  "solution_module": "Cereceda",
+  "theorem_names": [
+    "Cereceda.thm_1_2",
+    "Cereceda.prop_1_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

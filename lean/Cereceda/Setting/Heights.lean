@@ -1,6 +1,6 @@
 /-
 Cereceda/Setting/Heights.lean — heights on trees (before Lemma 2.4) and Lemma 2.4 (one tree).
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
 import Cereceda.Defs.Basic
 

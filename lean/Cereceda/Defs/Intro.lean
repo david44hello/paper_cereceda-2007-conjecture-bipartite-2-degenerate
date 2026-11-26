@@ -1,10 +1,10 @@
 /-
 Cereceda/Defs/Intro.lean — words used only in the introduction: once-subdivided graphs, the Grundy number (as in
 [BB18]), tree decompositions and treewidth.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
-TRUST SURFACE: read against short v4.24 l. 200-224 and 794-795 (the classes (i)-(v), l. 200-211; chordal bipartite
-graphs, Remark 4.9, l. 794-795; the Grundy number and first-fit colourings, l. 219-221; subdivisions, l. 221-224) and
+TRUST SURFACE: read against the paper (the classes (i)-(v); chordal bipartite
+graphs, Remark 4.9; the Grundy number and first-fit colourings; subdivisions) and
 [BB18] p. 2.
 -/
 import Cereceda.Defs.Basic

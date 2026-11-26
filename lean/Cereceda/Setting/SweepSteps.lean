@@ -1,6 +1,6 @@
 /-
-Cereceda/Setting/SweepSteps.lean — abstract (short v4.24 l. 43-46): n stages, every vertex at most twice per stage.
-Author: Dave Goel. Copyright (C) Dave Goel 2026--now.
+Cereceda/Setting/SweepSteps.lean — abstract: n stages, every vertex at most twice per stage.
+Author: Dave Goel. Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 
 Route: the sweep of Lemma 2.5 (Setting/Sweep.lean), keeping each step's moves as one block. A block is empty when the
 current vertex is already greedy, else it is the sequence of Theorem 3.1 on the cone instance (bipartite, single-sink:

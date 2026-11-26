@@ -30,9 +30,9 @@ scan_sources() {
     status=0
     (cd "$source_dir" && rg --hidden --no-ignore -n -w --glob '*.lean' \
         --glob '!.lake/**' --glob '!.git/**' --glob '!versions/**' --glob '!**/versions/**' \
-        --glob "!$LIB/Cited/**" 'axiom' .) || status=$?
+        'axiom' .) || status=$?
     if (( status == 0 )); then
-        echo "ERROR: axiom outside $LIB/Cited/." >&2
+        echo "ERROR: custom axiom in solution sources." >&2
         failed=1
     elif (( status != 1 )); then return "$status"; fi
     return "$failed"
@@ -45,7 +45,7 @@ run_tests() (
     mkdir -p "$fixture/$LIB/Cited" "$fixture/$LIB/CitedExtra" "$fixture/.lake/packages/dependency" \
         "$fixture/versions" "$fixture/$LIB/LB/versions"
     printf 'theorem good : True := True.intro\n' > "$fixture/$LIB/Basic.lean"
-    printf 'axiom external_result : True\n' > "$fixture/$LIB/Cited/External.lean"
+    printf 'def ExternalResult : Prop := True\n' > "$fixture/$LIB/Cited/External.lean"
     printf 'theorem dependency_result : True := by sorry\n' > "$fixture/.lake/packages/dependency/Basic.lean"
     printf 'axiom old_assumption : True\ntheorem old_gap : True := by sorry\n' > "$fixture/versions/Old.lean"
     printf 'theorem old_gap : True := by sorry\n' > "$fixture/$LIB/LB/versions/Old.lean"
@@ -68,11 +68,15 @@ run_tests() (
         echo 'TEST FAILED: accepted axiom in CitedExtra.' >&2; return 1
     fi
     printf 'theorem good : True := True.intro\n' > "$fixture/$LIB/CitedExtra/Bad.lean"
+    printf 'axiom external_result : True\n' > "$fixture/$LIB/Cited/External.lean"
+    if scan_sources "$fixture" >/dev/null 2>&1; then
+        echo 'TEST FAILED: accepted axiom in Cited.' >&2; return 1
+    fi
     printf 'theorem hole : True := by sorry\n' > "$fixture/$LIB/Cited/External.lean"
     if scan_sources "$fixture" >/dev/null 2>&1; then
         echo 'TEST FAILED: accepted proof hole in Cited.' >&2; return 1
     fi
-    echo 'PASS: scanner accepts cited axioms and rejects proof holes, banned words and misplaced axioms.'
+    echo 'PASS: scanner accepts named propositions and rejects custom axioms and forbidden proof constructs.'
 )
 
 # AUDIT.md's two summary lines (paper claims; Lean-only rows) must each say OPEN 0 and VIOLATION 0.
@@ -99,7 +103,7 @@ final_check() {
     (( audit_status == 0 )) && { audit_is_clean || audit_status=1; }
     nice -n 19 python3 scripts/stmt_diff.py "$core" lake || diff_status=$?
     (( scan_status == 0 && audit_status == 0 && diff_status == 0 )) || return 1
-    echo 'PASS: project builds; source policy passes; audit OPEN 0 / VIOLATION 0; every X_proved has the type of X.'
+    echo 'PASS: project builds; source policy passes; audit OPEN 0 / VIOLATION 0; all statement-pair differences are documented.'
 }
 
 main() {

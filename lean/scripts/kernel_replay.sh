@@ -18,7 +18,7 @@
 #     into WORK_DIR.  The 6 checkers bundled for `lake check --paranoid` then check that file starting from an
 #     empty environment, so they also re-check the Mathlib/core declarations Cereceda depends on.  `lake check`
 #     itself is not used: it builds the project, runs nanoda on 4 threads and con-leche/con-ron on all cores, and
-#     rejects every non-standard axiom (Cereceda.Cited.* may declare cited axioms by design; axiom policy is audit.py's job).
+#     rejects every non-standard axiom. The published project permits only the three standard axioms.
 #     con-leche/con-ron DECLINE (exit 2) any export with a non-standard axiom; that is reported as SKIPPED.
 # Every checker accepts an EMPTY export with exit 0.  So the export is verified to declare every requested name,
 # and each checker's own declaration count must equal the count computed from the export.
