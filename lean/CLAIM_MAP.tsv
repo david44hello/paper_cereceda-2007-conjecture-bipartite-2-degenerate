@@ -1,140 +1,140 @@
 edition	declaration	short_tex_lines
-v5.44	cerecedaConjecture_iff_on	
-v5.44	degeneracy_spec	68-69
-v5.44	conj_1_1_degeneracy_between	81
-v5.44	conj_1_1_forms_equivalent	80-82
-v5.44	conj_1_1_forms_all_graphs	
-v5.44	intro_degenerate_colorable	69
-v5.44	intro_complete_disconnected	71-72
-v5.44	intro_subdivision	235-238
-v5.44	intro_connected	69-71
-v5.44	intro_dh_chordal_bipartite	241-243, 833-835
-v5.44	intro_low_degree_recolour	227-229
-v5.44	intro_grundy_bound_bipartite	221-222
-v5.44	colourDense_two_three	828-829
-v5.44	intro_semiFalse_in_iii	829-830
-v5.44	intro_dh_four_colours	241-243
-v5.44	intro_dh_in_iii	833-836
-v5.44	intro_completeBipartite_semiFalse	843
-v5.44	intro_union_semiFalse	844
-v5.44	intro_addVertex_semiFalse	846
-v5.44	intro_oat_semiFalse	840-847
-v5.44	intro_oat_induced	840-841
-v5.44	intro_oat_join_completeBipartite	842-843
-v5.44	rem_4_9_Kmn_chordal	843
-v5.44	rem_4_9_bipartite_down	841-842
-v5.44	intro_oat_in_iii	240, 243-244, 838-847
-v5.44	intro_fans	108, 122-123
-v5.44	intro_path_clique	122-123
-v5.44	grundyNumber_spec	233-235
-v5.44	intro_cereceda_range	58-59, 120-121
-v5.44	intro_settles_d1	120-121
-v5.44	intro_only_k4_open	58-59
-v5.44	degenerate_iff_subgraph	39-40
-v5.44	sec2_degeneracy_ordering	257-258
-v5.44	def_2_1_cones	264-267
-v5.44	intro_outside_cone	146-147, 271-272
-v5.44	sec2_cone_outside_nbrs	271-272
-v5.44	sec2_cone_lists	272-273
-v5.44	intro_sweep_total	178-179
-v5.44	def_2_1_cone_reach	264-265
-v5.44	def_2_2_singleSink_iff	282
-v5.44	def_2_2_greedy	287-291
-v5.44	def_2_2_greedy_proper	291
-v5.44	def_2_2_seq_proper	292-293
-v5.44	height_exists	310-313
-v5.44	height_unique	313
-v5.44	lem_2_3	304-307
-v5.44	lem_2_3_K	346-348
-v5.44	lem_2_3_zero_full	348-349
-v5.44	lem_2_3_fGraph_eq	349
-v5.44	lem_2_3_F1	351-353
-v5.44	lem_2_3_F2	359-360
-v5.44	lem_2_3_forest	354-355
-v5.44	lem_2_3_tree_children	369-371
-v5.44	lem_2_3_heights	375-377
-v5.44	lem_2_3_height_extend	375
-v5.44	lem_2_3_outside	364-366
-v5.44	lem_2_3_offsets	366-373
-v5.44	lem_2_3_E_bound	378-382
-v5.44	lem_2_3_paper_route	384-388, 443-444
-v5.44	lem_2_4	321-327
-v5.44	sec2_tree_move	315-316
-v5.44	lem_2_4_root_once	328-329
-v5.44	sweep_greedy_unique	404-405
-v5.44	lem_2_5	395-402
-v5.44	thm_1_2_cone_out_neighbour	298-299
-v5.44	sec3_caseA_counts	443-444
-v5.44	lem_2_3_full	304-307
-v5.44	thm_3_1	437-440
-v5.44	sec3_two_out_full_list	442-443
-v5.44	lem_3_2	448-449
-v5.44	sec3_sink_joiner	456-459
-v5.44	lem_3_3	463-464
-v5.44	lem_3_4	472-477
-v5.44	sec3_example_two	487-490
-v5.44	sec3_mu_count	530-532
-v5.44	sec3_connected	500
-v5.44	lem_3_5	504-514
-v5.44	lem_3_5_equiv	518-522
-v5.44	lem_3_6	535-540
-v5.44	prop_3_8	562-564
-v5.44	thm_3_1_mu_greedy	589-591
-v5.44	rem_3_9	594-606, 857-859
-v5.44	thm_1_2_cones	611-612
-v5.44	sec4_Hgraph	660-663
-v5.44	sec4_Hgraph_not_one_degenerate	663-664
-v5.44	sec4_Hgraph_four_cycle	663-664
-v5.44	prop_4_1	666-670
-v5.44	prop_4_1_vertices	661, 667-669
-v5.44	sec4_path_height	672-677
-v5.44	sec4_winding_well_defined	676
-v5.44	lem_4_2	679-682
-v5.44	lem_4_3	692-693
-v5.44	lem_4_4	711-713
-v5.44	lem_4_4_mirror	713-714
-v5.44	rem_4_5_apex_split	745-746
-v5.44	rem_4_5_fan_apex	749-750
-v5.44	intro_apex_leave3	204-206
-v5.44	intro_lb_halves	208
-v5.44	prop_4_1_no_move	728-731
-v5.44	rem_4_5_three_colours_move	749-750
-v5.44	sec4_Jgraph	754-763
-v5.44	sec4_J_from_H	755-756
-v5.44	sec4_J_cycle_meets_apex	759
-v5.44	sec4_J_apices_nonadj	759
-v5.44	sec4_J_one_apex_cycle	759-761
-v5.44	sec4_J_two_apex_cycle	761-763
-v5.44	sec4_Jgraph_not_one_degenerate	763-764
-v5.44	sec4_Jgraph_six_cycle	763
-v5.44	prop_4_6	766-768
-v5.44	prop_4_6_no_move	792-793
-v5.44	prop_4_6_vertices	755, 767-768
-v5.44	lem_4_7	774-775
-v5.44	rem_4_8_i	801-803
-v5.44	rem_4_8_ii	804
-v5.44	rem_4_8_iii	817-823
-v5.44	rem_4_8_iv	805-806
-v5.44	rem_4_8_v	807-808
-v5.44	rem_4_8	800
-v5.44	open_1_reduction	861-863
-v5.44	open_1_reduction_all_k	861-863
-v5.44	open_1_five_cycle	864-872
-v5.44	open_1_two_moves_fail	857-859, 864-873
-v5.44	open_2_six_cycle	877-880
-v5.44	open_2_girth	876-879
-v5.44	open_2_Jgraph_counts	887-889
-v5.44	open_3_limits	890-891
-v5.44	thm_1_2	84-86, 852-855
-v5.44	intro_Jgraph_in_no_class	246-249
-v5.44	intro_Jgraph_best_order	249-250
-v5.44	abstract_steps	44-47, 142-145, 147-148
-v5.44	cereceda_bipartite_two_degenerate	43, 55
-v5.44	cereceda_bipartite_two_degenerate_all_k	40-43, 55-59, 120-121
-v5.44	cereceda_conjecture_on_class	43
-v5.44	intro_planar_bipartite_deduction	127-135, 855-856
-v5.44	intro_planar_known_cases	127-135, 855-856
-v5.44	open_2_planar_girth6	883-884
-v5.44	prop_1_3	88-93, 852-855
-v5.44	open_3_rho_upper	890-891
-v5.44	open_3_rho_lower	890-891
+v5.66	cerecedaConjecture_iff_on	
+v5.66	degeneracy_spec	76-77
+v5.66	conj_1_1_degeneracy_between	89
+v5.66	conj_1_1_forms_equivalent	88-90
+v5.66	conj_1_1_forms_all_graphs	
+v5.66	intro_degenerate_colorable	77
+v5.66	intro_complete_disconnected	79-80
+v5.66	intro_subdivision	241-244
+v5.66	intro_connected	77-79
+v5.66	intro_dh_chordal_bipartite	247-249, 820-822
+v5.66	intro_low_degree_recolour	233-235
+v5.66	intro_grundy_bound_bipartite	227-228
+v5.66	colourDense_two_three	815-816
+v5.66	intro_semiFalse_in_iii	816-817
+v5.66	intro_dh_four_colours	247-249
+v5.66	intro_dh_in_iii	820-823
+v5.66	intro_completeBipartite_semiFalse	830
+v5.66	intro_union_semiFalse	831
+v5.66	intro_addVertex_semiFalse	833
+v5.66	intro_oat_semiFalse	827-834
+v5.66	intro_oat_induced	827-828
+v5.66	intro_oat_join_completeBipartite	829-830
+v5.66	rem_4_9_Kmn_chordal	830
+v5.66	rem_4_9_bipartite_down	828-829
+v5.66	intro_oat_in_iii	246, 249-250, 825-834
+v5.66	intro_fans	116, 124-125
+v5.66	intro_path_clique	124-125
+v5.66	grundyNumber_spec	239-241
+v5.66	intro_cereceda_range	60-61, 122-123
+v5.66	intro_settles_d1	60-61, 122-123
+v5.66	intro_only_k4_open	60-61
+v5.66	degenerate_iff_subgraph	41-42
+v5.66	sec2_degeneracy_ordering	263-264
+v5.66	def_2_1_cones	270-273
+v5.66	intro_outside_cone	148-149, 277-278
+v5.66	sec2_cone_outside_nbrs	277-278
+v5.66	sec2_cone_lists	278-279
+v5.66	intro_sweep_total	182-183
+v5.66	def_2_1_cone_reach	270-271
+v5.66	def_2_2_singleSink_iff	294
+v5.66	def_2_2_greedy	299-303
+v5.66	def_2_2_greedy_proper	303
+v5.66	def_2_2_seq_proper	304-305
+v5.66	height_exists	322-325
+v5.66	height_unique	325
+v5.66	lem_2_3	316-319
+v5.66	lem_2_3_K	358-360
+v5.66	lem_2_3_zero_full	360-361
+v5.66	lem_2_3_fGraph_eq	361
+v5.66	lem_2_3_F1	363-365
+v5.66	lem_2_3_F2	371-372
+v5.66	lem_2_3_forest	366-367
+v5.66	lem_2_3_tree_children	381-383
+v5.66	lem_2_3_heights	387-389
+v5.66	lem_2_3_height_extend	387
+v5.66	lem_2_3_outside	376-378
+v5.66	lem_2_3_offsets	378-385
+v5.66	lem_2_3_E_bound	390-394
+v5.66	lem_2_3_paper_route	396-400, 455-456
+v5.66	lem_2_4	333-339
+v5.66	sec2_tree_move	327-328
+v5.66	lem_2_4_root_once	340-341
+v5.66	sweep_greedy_unique	416-417
+v5.66	lem_2_5	407-414
+v5.66	thm_1_2_cone_out_neighbour	310-311
+v5.66	sec3_caseA_counts	455-456
+v5.66	lem_2_3_full	316-319
+v5.66	thm_3_1	449-452
+v5.66	sec3_two_out_full_list	454-455
+v5.66	lem_3_2	460-461
+v5.66	sec3_sink_joiner	468-471
+v5.66	lem_3_3	475-476
+v5.66	lem_3_4	484-489
+v5.66	sec3_example_two	499-502
+v5.66	sec3_mu_count	542-544
+v5.66	sec3_connected	511
+v5.66	lem_3_5	516-526
+v5.66	lem_3_5_equiv	530-534
+v5.66	lem_3_6	547-552
+v5.66	prop_3_8	574-576
+v5.66	thm_3_1_mu_greedy	601-603
+v5.66	rem_3_9	613-625, 845-847
+v5.66	thm_1_2_cones	630-631
+v5.66	sec4_Hgraph	641-644
+v5.66	sec4_Hgraph_not_one_degenerate	644-645
+v5.66	sec4_Hgraph_four_cycle	644-645
+v5.66	prop_4_1	653-657
+v5.66	prop_4_1_vertices	642, 654-656
+v5.66	sec4_path_height	659-664
+v5.66	sec4_winding_well_defined	663
+v5.66	lem_4_2	666-669
+v5.66	lem_4_3	679-680
+v5.66	lem_4_4	698-700
+v5.66	lem_4_4_mirror	700-701
+v5.66	rem_4_5_apex_split	732-733
+v5.66	rem_4_5_fan_apex	736-737
+v5.66	intro_apex_leave3	210-212
+v5.66	intro_lb_halves	214
+v5.66	prop_4_1_no_move	715-718
+v5.66	rem_4_5_three_colours_move	736-737
+v5.66	sec4_Jgraph	741-750
+v5.66	sec4_J_from_H	742-743
+v5.66	sec4_J_cycle_meets_apex	746
+v5.66	sec4_J_apices_nonadj	746
+v5.66	sec4_J_one_apex_cycle	746-748
+v5.66	sec4_J_two_apex_cycle	748-750
+v5.66	sec4_Jgraph_not_one_degenerate	750-751
+v5.66	sec4_Jgraph_six_cycle	750
+v5.66	prop_4_6	753-755
+v5.66	prop_4_6_no_move	779-780
+v5.66	prop_4_6_vertices	742, 754-755
+v5.66	lem_4_7	761-762
+v5.66	rem_4_8_i	788-790
+v5.66	rem_4_8_ii	791
+v5.66	rem_4_8_iii	804-810
+v5.66	rem_4_8_iv	792-793
+v5.66	rem_4_8_v	794-795
+v5.66	rem_4_8	787
+v5.66	open_1_reduction	850
+v5.66	open_1_reduction_all_k	850
+v5.66	open_1_five_cycle	850-861
+v5.66	open_1_two_moves_fail	845-847, 850-861
+v5.66	open_2_six_cycle	864
+v5.66	open_2_girth	864
+v5.66	open_2_Jgraph_counts	866
+v5.66	open_3_limits	869
+v5.66	thm_1_2	92-94, 841-842
+v5.66	intro_Jgraph_in_no_class	252-255
+v5.66	intro_Jgraph_best_order	255-256
+v5.66	abstract_steps	46-49, 144-147, 149-150
+v5.66	cereceda_bipartite_two_degenerate	44-45, 57
+v5.66	cereceda_bipartite_two_degenerate_all_k	42-45, 57-61, 122-123
+v5.66	cereceda_conjecture_on_class	45
+v5.66	intro_planar_bipartite_deduction	45, 64, 69, 129-137, 842-844
+v5.66	intro_planar_known_cases	45, 64, 69, 129-137, 842-844
+v5.66	open_2_planar_girth6	866
+v5.66	prop_1_3	96-101, 841-842
+v5.66	open_3_rho_upper	869
+v5.66	open_3_rho_lower	869

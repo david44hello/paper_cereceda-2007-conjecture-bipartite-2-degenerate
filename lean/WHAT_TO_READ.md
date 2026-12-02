@@ -28,15 +28,19 @@ The last two also take the planar class and five-colour hypotheses in the table 
 
 ## From the figures to the proofs
 
-Figure 1 and the comparison table give a universal upper bound and a lower bound attained in order of growth by examples. The older cubic universal upper bound is attributed to Bousquet and Heinrich. Theorem 1.2 and Proposition 1.3 supply the new bounds.
+Figure 1 and the comparison table give a universal upper bound and a lower bound attained in order of growth by examples. The older cubic universal upper bound is attributed to Bousquet and Heinrich. Theorem 1.2 and Proposition 1.3 supply the new bounds; the planar bipartite completion shown in Panel (b) rests on the four explicit inputs in `intro_planar_bipartite_deduction` and `intro_planar_known_cases`.
 
-In Figure 2 the ordered pair lists the vertex u before the sink s. Lean indexes s by 0 and u by 1. The declaration `sec3_example_two` gives the endpoint colours, a proper list-colouring dominating both endpoints, and the legal move sequence u→2, s→0, u→1. Thus the four displayed states are (0,1), (2,1), (2,0), (1,0). [Instance](Cereceda/Defs/Example2.lean) · [Worked example](Cereceda/Bip/TextCounts.lean)
+Figure 2 illustrates the Section 2 cone extraction and non-zero-target tree height lift proved in `def_2_1_cones`, `lem_2_3_zero_full`, `lem_2_3_forest`, `lem_2_3_E_bound`, and `lem_2_4`.
 
-In Figure 3 the drawing of H₇ illustrates `sec4_Hgraph`, including its planar embedding. The four auxiliary vertices and the girth of J₉ are covered by `sec4_J_from_H` and `sec4_Jgraph`. [Graph families](Cereceda/Defs/LowerBound.lean) · [Girth proof](Cereceda/LB/GirthJ.lean)
+In Figure 3 the ordered pair lists the vertex u before the sink s. Lean indexes s by 0 and u by 1. The declaration `sec3_example_two` gives the endpoint colours, a proper list-colouring dominating both endpoints, and the legal move sequence u→2, s→0, u→1. Thus the four displayed states are (0,1), (2,1), (2,0), (1,0). [Instance](Cereceda/Defs/Example2.lean) · [Worked example](Cereceda/Bip/TextCounts.lean)
+
+Figure 4 illustrates the bipartition argument (`lem_3_5`, `lem_3_6`, `prop_3_8`) and the non-bipartite triangle obstruction (`rem_3_9`).
+
+In Figure 5 the drawing of H₇ illustrates `sec4_Hgraph`, including its planar embedding (and 4-cycle `sec4_Hgraph_four_cycle`). The four auxiliary vertices and the girth of J₉ are covered by `sec4_J_from_H` and `sec4_Jgraph`, and the height-function winding barrier in Panel (c) is proved in `lem_4_2`–`lem_4_4`, `lem_4_7`, `prop_4_1`, and `prop_4_6`. [Graph families](Cereceda/Defs/LowerBound.lean) · [Girth proof](Cereceda/LB/GirthJ.lean)
 
 ## Reproducing the checks
 
-The [reader](README.md) builds the pinned project, checks its proof sources, regenerates the axiom audit and compares the exposed theorem types with their proof declarations. The [audit](AUDIT.md) identifies all 139 public statements, and the [edition map](CLAIM_MAP.tsv) locates the 137 paper rows; two additional rows concern the Lean formulations. Eleven paper rows take explicit literature or planar inputs. The other 126 paper rows use standard axioms alone. [Notes on proof methods](AUDIT_NOTES.md)
+The [reader](README.md) builds the pinned project, checks its proof sources, regenerates the axiom audit and compares the exposed theorem types with their proof declarations. The [audit](AUDIT.md) identifies all 139 public statements, and the [edition map](CLAIM_MAP.tsv) locates the 137 formalized paper rows in v5.66; two additional rows concern the Lean formulations. Eleven paper rows take explicit literature or planar inputs, and the other 126 paper rows use standard axioms alone. Two further running-text assertions in v5.66 outside formal environments ($H_\ell$ semi-false / in class (iii), and the explicit 13-move sequence for the 8-vertex example) are recorded as `not formalized` in [Notes on proof methods](AUDIT_NOTES.md).
 
 The [comparator](../comparator/README.md) builds a separate challenge from definitions and cited statements. The 139 public targets are checked against the solution. Three private challenge helpers also have placeholder bodies. Both comparator configurations allow only the three standard axioms. The full target list includes the ten deductions that take named literature hypotheses. The audit reads those hypotheses from the elaborated theorem binders and shows them next to the actual axiom dependencies. The paranoid comparison requests additional checks from the paranoid Lean kernel, lean4lean, nanoda, con-leche and con-ron.
 

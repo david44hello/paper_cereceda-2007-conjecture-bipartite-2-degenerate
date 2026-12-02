@@ -1,17 +1,27 @@
 # Formalization notes for the Cereceda paper
 
-The [claim map](CLAIM_MAP.tsv) indexes statements against the canonical short TeX of v5.44 (SHA-256 `e360a7f293454616417b44419e227db2234ff1353064ca8503d8cf7acbc5a59c`). The canonical and line-numbered DMGT copies share the mathematical content. The [generated audit](AUDIT.md) gives each statement’s axiom list and any explicit planar inputs. The [reading guide](WHAT_TO_READ.md) covers the two unconditional main results, the title deduction and the planar applications.
+The [claim map](CLAIM_MAP.tsv) indexes all 139 Lean statements against the public short TeX of v5.66 (`cereceda_bipartite_short.tex`, SHA-256 `46a24a5072d8db1df16801c67b8464f60bb2a33928ba0638c1e7710bb37f5a5a`; frozen PDF MD5 `5feb5cdd0d3e7f1dfef4de19d3adf015`, 20 pages). The [generated audit](AUDIT.md) gives each statement’s axiom list and any explicit planar inputs. The [reading guide](WHAT_TO_READ.md) covers the two unconditional main results, the title deduction and the planar applications.
 
 ## Edition crosswalk
 
 | Printed passage | Coverage |
 |---|---|
-| Abstract, comparison table and Figure 1 | `thm_1_2` gives the uniform bound 2n(n+1); `prop_1_3` supplies the worst-case quadratic lower bounds, including graphs of girth six. The earlier cubic estimate is cited from Bousquet and Heinrich, Theorem 1. |
+| Abstract, comparison table and Figure 1 | `thm_1_2` gives the uniform bound 2n(n+1); `prop_1_3` supplies the worst-case quadratic lower bounds, including graphs of girth six. The earlier cubic estimate is cited from Bousquet and Heinrich, Theorem 1. The planar bipartite completion clause in the abstract, Section 1 and Figure 1(b) ("together with earlier results") maps to `intro_planar_bipartite_deduction` and `intro_planar_known_cases` (given the four inputs below); Section 1’s `k ≥ 2d + 1` remark maps to `intro_cereceda_range`, `intro_settles_d1` and `intro_only_k4_open`. |
+| Section 2 cone reduction and Figure 2 | `def_2_1_cones`, `sec2_cone_outside_nbrs`, `sec2_cone_lists`, `lem_2_3_zero_full`, `lem_2_3_forest`, `lem_2_3_E_bound` and `lem_2_4` cover the cone reduction and non-zero-target tree height lift illustrated in Figure 2. |
 | Lemma 3.2 and its proof | `lem_3_2` bounds the two greedy endpoint colours separately. In each colouring at least one of the three low colours is free. The available colour can depend on the colouring. |
-| Lemma 3.5 and its proof | `lem_3_5` gives the patterns on the two sides for vertices other than the sink. At the sink, `Instance.IsGreedy` fixes the two endpoint colours to x and g, with g = 0 in this lemma. |
-| Example after Lemma 3.4 and Figure 2 | `sec3_example_two` gives the list-valid, proper dominating colouring and the legal sequence. With coordinates (u,s) the states are (0,1), (2,1), (2,0), (1,0). |
-| Lower-bound families and Figure 3 | `sec4_Hgraph` at 7 proves planarity of the drawn H₇. `sec4_Jgraph` at 9 gives girth six, and `sec4_J_from_H` describes the vertex splitting. |
+| Lemma 3.5, Remark 3.9 and Figure 4 | `lem_3_5` gives the patterns on the two sides for vertices other than the sink. At the sink, `Instance.IsGreedy` fixes the two endpoint colours to x and g, with g = 0 in this lemma. `lem_3_6`, `prop_3_8` and `rem_3_9` cover the bipartition argument and triangle obstruction illustrated in Figure 4. |
+| Example after Lemma 3.4 and Figure 3 | `sec3_example_two` gives the list-valid, proper dominating colouring and the legal sequence. With coordinates (u,s) the states are (0,1), (2,1), (2,0), (1,0). |
+| Lower-bound families and Figure 5 | `sec4_Hgraph` at 7 proves planarity of the drawn H₇ (with 4-cycle `sec4_Hgraph_four_cycle`). `sec4_Jgraph` at 9 gives girth six, `sec4_J_from_H` describes the vertex splitting, and `lem_4_2`–`lem_4_4`, `lem_4_7`, `prop_4_1` and `prop_4_6` prove the height-function winding barrier illustrated in Figure 5(c). |
 | Discussion | `cereceda_conjecture_on_class` uses the four-colour result and Cereceda’s large-palette theorem. `intro_planar_bipartite_deduction` additionally takes the planar inputs below. `rem_3_9` and `open_1_two_moves_fail` give the odd-cycle obstructions. The four open questions remain questions. |
+
+## Assertions in v5.66 not formalized in Lean
+
+Two running-text assertions outside formal theorem environments in v5.66 are not formalized as standalone Lean declarations:
+
+| Printed assertion | Paper v5.66 | Status | Notes |
+|---|---|---|---|
+| Planar graph $H_\ell$ ($\ell \ge 2$) is semi-false (peeling $v_1, \dots, v_{\ell-2}$ to a $4$-vertex path) and lies in class (iii) | l. 837; Fig. 1(b) | not formalized | The general implication from semi-false to class (iii) is `intro_semiFalse_in_iii` (given Bonamy et al., Theorem 10); the peeling of $H_\ell$ itself has no Lean declaration. |
+| Explicit endpoint colourings $\alpha, \beta$ and 13-move sequence (recolouring $u_3$ three times, others at most twice) for the 8-vertex example | l. 861 | not formalized | Attributed in text to the expanded version; the impossibility of any schedule using at most two moves per vertex is proved in Lean (`open_1_two_moves_fail`). |
 
 Historical priority, illustrations of asymptotic growth and the bibliography are distinguished from theorem targets. The cited five-colour estimate for all planar graphs of girth at least six is attributed to Bartier et al., Theorem 1.7. The proof of the four-colour result for the bipartite subclass uses the degeneracy input in `open_2_planar_girth6`.
 
