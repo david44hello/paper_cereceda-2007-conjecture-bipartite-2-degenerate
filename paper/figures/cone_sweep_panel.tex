@@ -1,0 +1,100 @@
+\begingroup
+\definecolor{ConeFill}{RGB}{218,245,224}
+\definecolor{ConeEdge}{RGB}{20,115,52}
+\definecolor{ExtFill}{gray}{0.90}
+\definecolor{ExtEdge}{gray}{0.48}
+\definecolor{TreeFill}{RGB}{214,232,252}
+\definecolor{TreeEdge}{RGB}{28,88,162}
+\definecolor{ZeroFill}{gray}{0.82}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\scriptsize,
+  cvtx/.style={circle,draw=ConeEdge,fill=white,thick,minimum size=5.8mm,inner sep=0pt,font=\scriptsize},
+  sinkvtx/.style={circle,draw=ConeEdge,fill=ConeFill,very thick,minimum size=6.2mm,inner sep=0pt,font=\scriptsize\bfseries},
+  extvtx/.style={circle,draw=ExtEdge,fill=ExtFill,densely dashed,semithick,minimum size=5.6mm,inner sep=0pt,font=\scriptsize,text=black!65},
+  tvtx/.style={circle,draw=TreeEdge,fill=TreeFill,thick,minimum size=5.8mm,inner sep=0pt,font=\scriptsize},
+  zvtx/.style={circle,draw=black!60,fill=ZeroFill,densely dashed,semithick,minimum size=5.6mm,inner sep=0pt,font=\scriptsize,text=black!75}]
+
+\draw[ConeEdge!55, rounded corners=4pt, fill=ConeFill!26] (0.00, 0.00) rectangle (8.15, 5.25);
+\node[anchor=west, font=\footnotesize\bfseries] at (0.16, 4.97)
+  {(a) Cone $C_5$ \& instance order (Def.~\ref{def:instance})};
+
+\node[anchor=west, font=\tiny\itshape, text=black!80] at (0.18, 4.60)
+  {Degeneracy order $v_1,\dots,v_6$ (left $\to$ right, $|N^+_G|\le 2$):};
+
+\draw[ConeEdge, thick, rounded corners=3pt, fill=ConeFill!72]
+  (0.32, 2.78) -- (2.82, 2.78) -- (2.94, 3.04) -- (3.96, 3.04) -- (4.08, 2.78) -- (6.52, 2.78) -- (6.52, 4.00) -- (0.32, 4.00) -- cycle;
+\node[anchor=north west, font=\scriptsize\bfseries, text=ConeEdge] at (0.42, 3.96) {cone $C_5$};
+
+\node[cvtx] (v1) at (0.92, 3.24) {$v_1$};
+\node[cvtx] (v2) at (2.18, 3.58) {$v_2$};
+\node[extvtx] (v3) at (3.45, 2.52) {$v_3$};
+\node[cvtx] (v4) at (4.74, 3.24) {$v_4$};
+\node[sinkvtx] (v5) at (5.96, 3.58) {$v_5$};
+\node[extvtx] (v6) at (7.44, 3.24) {$v_6$};
+
+\node[anchor=north, font=\tiny, text=black!65, align=center] at (3.45, 2.22) {untouched ($v_3 \notin C_5$)};
+\node[anchor=north, font=\tiny, text=black!75, align=center] at (7.44, 2.86) {frozen\\[-1pt]colour $0$};
+
+\draw[->, ConeEdge, thick] (v1) -- (v2);
+\draw[->, ConeEdge, thick] (v1) -- (v4);
+\draw[->, ConeEdge, thick] (v2) to[bend left=9] (v5);
+\draw[->, ConeEdge, thick] (v4) -- (v5);
+\draw[->, ExtEdge, densely dashed, semithick] (v2) to[out=24, in=138, looseness=0.88]
+  node[above=-1pt, font=\tiny, fill=ConeFill!26, inner sep=1pt, text=black!75] {forbids $0$} (v6);
+\draw[->, ExtEdge, densely dashed, semithick] (v5) -- (v6);
+\draw[->, ExtEdge, densely dashed, semithick] (v3) to[bend right=15] (v6);
+
+\draw[black!22, thin] (0.18, 1.84) -- (7.97, 1.84);
+\node[anchor=west, font=\tiny\itshape, text=black!80] at (0.18, 1.62)
+  {Instance on $C_5$ (reversed order: $s = v_5$ first, arcs unchanged):};
+
+\node[sinkvtx] (is) at (1.02, 1.04) {$s$};
+\node[cvtx] (i4) at (3.06, 1.04) {$v_4$};
+\node[cvtx] (i2) at (5.10, 1.04) {$v_2$};
+\node[cvtx] (i1) at (7.14, 1.04) {$v_1$};
+
+\draw[->, ConeEdge, thick] (i4) -- (is);
+\draw[->, ConeEdge, thick] (i2) to[bend right=20] (is);
+\draw[->, ConeEdge, thick] (i1) -- (i2);
+\draw[->, ConeEdge, thick] (i1) to[bend left=14] (i4);
+
+\node[anchor=north, font=\tiny] at (1.02, 0.44) {$\{g,x\}$};
+\node[anchor=north, font=\tiny] at (3.06, 0.44) {$\{0,1,2,3\}$};
+\node[anchor=north, font=\tiny, text=ConeEdge!90!black] at (5.10, 0.44) {$\{1,2,3\}$};
+\node[anchor=north, font=\tiny] at (7.14, 0.44) {$\{0,1,2,3\}$};
+
+\begin{scope}[shift={(8.40, 0.0)}]
+  \draw[TreeEdge!55, rounded corners=4pt, fill=TreeFill!24] (0.00, 0.00) rectangle (7.05, 5.25);
+  \node[anchor=west, font=\footnotesize\bfseries] at (0.16, 4.97)
+    {(b) Non-zero target ($0 < g < x$, Lem.~\ref{lem:caseA})};
+
+  \node[anchor=west, font=\tiny, align=left] at (0.18, 4.54)
+    {$C_5$ ($v_6$ on $0$, $x=2$): $L(s)=\{1,2\}$, $L(v_2)=\{1,2,3\}$.};
+
+  \draw[black!50, densely dashed, rounded corners=4pt, fill=ZeroFill!52] (0.18, 2.34) rectangle (2.10, 4.18);
+  \node[anchor=north, font=\tiny\bfseries, align=center, text=black!75] at (1.14, 4.13) {frozen $U$\\[-1.5pt](on $0$)};
+  \node[anchor=north, font=\tiny, text=black!75] at (1.14, 3.66) {$\alpha=\beta=0$};
+  \node[zvtx] (bv4) at (1.14, 2.98) {$v_4$};
+
+  \draw[TreeEdge, thick, rounded corners=4pt, fill=white, fill opacity=0.80, text opacity=1]
+    (2.30, 2.34) rectangle (6.86, 4.18);
+  \node[anchor=north west, font=\tiny\bfseries, text=TreeEdge] at (2.40, 4.10) {active tree $T \ni s$ (colours $1,2,3$)};
+  \node[tvtx, very thick] (bs) at (3.02, 3.16) {$s$};
+  \node[tvtx] (bv2) at (4.58, 3.16) {$v_2$};
+  \node[tvtx] (bv1) at (6.14, 3.16) {$v_1$};
+
+  \draw[->, TreeEdge, very thick] (bv2) -- (bs);
+  \draw[->, TreeEdge, very thick] (bv1) -- (bv2);
+  \draw[->, black!45, densely dashed] (bv4) -- (bs);
+  \draw[->, black!45, densely dashed] (bv1) to[out=-145, in=-28, looseness=0.40] (bv4);
+
+  \node[fill=white, draw=TreeEdge!60, rounded corners=3pt, inner sep=4.5pt, align=left, font=\scriptsize,
+        text width=6.35cm]
+    at (3.52, 1.12)
+    {\textbf{Tree height lift on $(s, v_2, v_1)$ (Lemma~\ref{lem:T}):}\\[2pt]
+     $\alpha|_T = (2,1,2) \;\Rightarrow\; h_\alpha = (2,1,2)$\\
+     $\beta|_T = (1,2,1) \;\Rightarrow\; h_\beta = (4,5,4)$\\[2pt]
+     $E = h_\beta - h_\alpha = (+2,+4,+2)$ \;($\le 2$ moves each)};
+\end{scope}
+
+\end{tikzpicture}
+\endgroup

@@ -1,0 +1,216 @@
+\begingroup
+\definecolor{Cexcl}{RGB}{205,60,55}
+\definecolor{Copen}{gray}{0.83}
+\definecolor{CopenB}{gray}{0.76}
+\definecolor{Cprov}{RGB}{36,168,78}
+\definecolor{CprovFill}{RGB}{180,236,194}
+\definecolor{CprovEdge}{RGB}{18,110,48}
+\definecolor{CpriorFill}{RGB}{242,250,244}
+\definecolor{CpriorEdge}{RGB}{72,145,94}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+
+\begin{scope}[shift={(0.12, 13.72)}]
+  \draw[fill=Cexcl, draw=black!75, thin] (0.00,-0.11) rectangle (0.32,0.11);
+  \node[anchor=west, font=\scriptsize] at (0.40,0.00) {Ruled out (Panel~(a))};
+
+  \fill[CopenB] (3.80,-0.11) rectangle (4.12,0.11);
+  \draw[pattern=north east lines, pattern color=black!28, draw=black!70, densely dashed, thin]
+    (3.80,-0.11) rectangle (4.12,0.11);
+  \node[anchor=west, font=\scriptsize] at (4.20,0.00) {Open};
+
+  \draw[fill=CpriorFill, draw=CpriorEdge, thin] (5.38,-0.11) rectangle (5.70,0.11);
+  \node[anchor=west, font=\scriptsize] at (5.78,0.00) {Earlier $O(n^2)$ subclasses (i)--(v)};
+
+  \draw[fill=CprovFill, draw=CprovEdge, line width=1.1pt] (10.35,-0.11) rectangle (10.67,0.11);
+  \filldraw[fill=Cprov, draw=black, thick] (10.92,0.00) circle (3.2pt);
+  \node[anchor=west, font=\scriptsize] at (11.12,0.00) {Proved here: $\le 2n(n+1)$, $\Theta(n^2)$};
+\end{scope}
+
+\node[anchor=west, font=\small\bfseries] at (0.0, 13.00)
+  {(a) Worst-case exponent $p$ of $\rho(n) := \max_{|V(G)|=n}\operatorname{diam}\mathcal{R}_4(G)$ on bipartite $2$-degenerate graphs};
+
+\begin{scope}[shift={(4.90, 8.65)}]
+  \def\pZero{0.00}
+  \def\pOne{2.65}
+  \def\pTwo{5.30}
+  \def\pThree{7.95}
+  \def\pShaft{10.10}
+  \def\pTip{10.80}
+
+  \node[anchor=base, font=\scriptsize, text=black!80] at (\pOne, 3.74) {trivial $\Omega(n)$};
+  \node[anchor=base, font=\scriptsize] at (\pTwo, 3.74) {Cereceda conj.\ ($O(n^2)$)};
+  \node[anchor=base, font=\scriptsize] at (\pThree, 3.74) {\cite{BH22} ($O(n^3)$)};
+  \node[anchor=base east, font=\scriptsize, text=black!75] at (\pTip, 3.74) {$\to\infty$};
+
+  \fill[Cexcl] (\pZero, 2.90) rectangle (\pOne, 3.48);
+  \fill[Copen] (\pOne, 2.90) -- (\pShaft, 2.90) -- (\pTip, 3.19) -- (\pShaft, 3.48) -- (\pOne, 3.48) -- cycle;
+  \fill[pattern=north east lines, pattern color=black!28]
+    (\pOne, 2.90) -- (\pShaft, 2.90) -- (\pTip, 3.19) -- (\pShaft, 3.48) -- (\pOne, 3.48) -- cycle;
+  \draw[black] (\pZero, 2.90) -- (\pShaft, 2.90) -- (\pTip, 3.19) -- (\pShaft, 3.48) -- (\pZero, 3.48) -- cycle;
+  \node[anchor=east, align=right, font=\footnotesize, inner sep=0pt] at (-0.26, 3.19)
+    {Connectedness (2006--2008)\\[-1pt]{\scriptsize\cite{DFFV06,Cer07,CvdHJ08}}};
+  \node[text=white, font=\scriptsize] at (1.325, 3.19) {excluded ($p < 1$)};
+
+  \fill[Cexcl] (\pZero, 1.78) rectangle (\pOne, 2.36);
+  \fill[Copen] (\pOne, 1.78) rectangle (\pThree, 2.36);
+  \fill[pattern=north east lines, pattern color=black!28] (\pOne, 1.78) rectangle (\pThree, 2.36);
+  \fill[Cexcl] (\pThree, 1.78) -- (\pShaft, 1.78) -- (\pTip, 2.07) -- (\pShaft, 2.36) -- (\pThree, 2.36) -- cycle;
+  \draw[black] (\pZero, 1.78) -- (\pShaft, 1.78) -- (\pTip, 2.07) -- (\pShaft, 2.36) -- (\pZero, 2.36) -- cycle;
+  \node[anchor=east, align=right, font=\footnotesize, inner sep=0pt] at (-0.26, 2.07)
+    {Bousquet--Heinrich 2022 \cite{BH22}\\[-1pt]{\scriptsize all $2$-degenerate graphs}};
+  \node[text=white, font=\scriptsize] at (1.325, 2.07) {excluded};
+  \node[text=white, font=\scriptsize] at (9.12, 2.07) {excluded};
+
+  \fill[Cexcl] (\pZero, 0.24) -- (\pShaft, 0.24) -- (\pTip, 0.53) -- (\pShaft, 0.82) -- (\pZero, 0.82) -- cycle;
+  \draw[black] (\pZero, 0.24) -- (\pShaft, 0.24) -- (\pTip, 0.53) -- (\pShaft, 0.82) -- (\pZero, 0.82) -- cycle;
+  \node[anchor=east, align=right, font=\footnotesize, inner sep=0pt] at (-0.26, 0.53)
+    {\textbf{This paper}\\[-1pt]{\scriptsize Thm.~\ref{thm:bip} \& Prop.~\ref{prop:lb}}};
+
+  \draw[line width=1.0pt, black!75] (\pOne, -0.10) -- (\pOne, 3.58);
+  \draw[line width=1.5pt, black] (\pTwo, -0.10) -- (\pTwo, 3.60);
+  \draw[line width=1.2pt, black] (\pThree, -0.10) -- (\pThree, 3.60);
+
+  \node[fill=Copen, rounded corners=1.5pt, inner sep=2.4pt, font=\footnotesize] at (6.40, 3.19)
+    {$p \ge 1$ \ (connected; polynomial bound open)};
+  \node[fill=Copen, rounded corners=1.5pt, inner sep=2.4pt, font=\footnotesize] at (5.30, 2.07)
+    {$1 \le p \le 3$ \ ($O(n^2)$ open)};
+  \node[fill=Cexcl, text=white, inner sep=2.5pt, font=\scriptsize] at (2.48, 0.53)
+    {\hypersetup{linkcolor=white}ruled out (Prop.~\ref{prop:lb})};
+  \node[fill=Cexcl, text=white, inner sep=2.5pt, font=\scriptsize] at (7.82, 0.53)
+    {\hypersetup{linkcolor=white}ruled out (Thm.~\ref{thm:bip})};
+
+  \draw[CprovEdge, line width=1.1pt] (\pTwo, 0.72) -- (\pTwo, 1.07);
+  \filldraw[fill=Cprov, draw=black, line width=1.2pt] (\pTwo, 0.53) circle (5.4pt);
+  \node[fill=CprovFill, draw=CprovEdge, thick, rounded corners=2pt, inner sep=2.6pt,
+        font=\scriptsize\bfseries, text=black] at (\pTwo, 1.32)
+    {$p = 2$ (and exact $\Theta(n^2)$)};
+
+  \draw[->, >=Stealth, thick] (\pZero, -0.10) -- (\pTip, -0.10);
+  \foreach \x/\lbl in {0.00/$0$, 2.65/$1$, 5.30/$2$, 7.95/$3$} {
+    \draw (\x, -0.02) -- (\x, -0.18);
+    \node[anchor=base, font=\footnotesize] at (\x, -0.50) {\lbl};
+  }
+  \node[anchor=base, font=\scriptsize, text=black!85] at (4.60, -0.90)
+    {Worst-case growth exponent $p := \limsup_{n\to\infty}\log\rho(n)/\log n$ (pointed bars extend to $\infty$)};
+\end{scope}
+
+\draw[black!22, thin] (0.0, 7.36) -- (15.70, 7.36);
+
+\node[anchor=west, font=\small\bfseries] at (0.0, 6.92)
+  {(b) Coverage of $2$-degenerate graph classes ($k = 4$ colours): Before $\longrightarrow$ After};
+
+\begin{scope}[shift={(0.0, 0.0)}]
+  \node[anchor=south, font=\footnotesize\bfseries] at (3.45, 6.14) {Before this paper};
+
+  \fill[CopenB, rounded corners=4pt] (0.00, 0.00) rectangle (6.90, 6.06);
+  \fill[pattern=north east lines, pattern color=black!18, rounded corners=4pt]
+    (0.00, 0.00) rectangle (6.90, 6.06);
+  \draw[black!75, densely dashed, thick, rounded corners=4pt] (0.00, 0.00) rectangle (6.90, 6.06);
+
+  \draw[black!70, densely dotted, thick] (4.10, 0.06) -- (4.10, 6.00);
+  \node[anchor=north, font=\scriptsize\bfseries, fill=CopenB, fill opacity=0.88, text opacity=1, inner sep=1.5pt]
+    at (2.05, 5.96) {Bipartite $2$-degenerate};
+  \node[anchor=north, font=\scriptsize\bfseries, fill=CopenB, fill opacity=0.88, text opacity=1, inner sep=1.5pt]
+    at (5.50, 5.96) {Non-bipartite};
+
+  \node[fill=white, fill opacity=0.82, text opacity=1, draw=black!55, densely dashed, rounded corners=2.5pt,
+        inner sep=3.2pt, align=center, font=\scriptsize] at (2.05, 5.00)
+    {\textbf{Open} ($O(n^3)$ \cite{BH22})\\[-0.5pt]universal $O(n^2)$ unknown};
+  \node[fill=white, fill opacity=0.78, text opacity=1, rounded corners=2pt,
+        inner sep=2.5pt, align=center, font=\scriptsize] at (5.50, 5.00)
+    {\textbf{Open}\\[-0.5pt]$O(n^3)$ \cite{BH22}};
+
+  \fill[CpriorFill, rounded corners=7pt] (0.78, 1.32) rectangle (6.20, 3.16);
+  \draw[CpriorEdge, thick, rounded corners=7pt] (0.78, 1.32) rectangle (6.20, 3.16);
+  \node[align=center, font=\scriptsize] at (3.49, 1.92)
+    {\textbf{Earlier $O(n^2)$ subclasses (i)--(v)}\\[1pt]
+     {\scriptsize $\mathrm{tw}\le 2$, $\Delta\le 3$, $3$-colour-dense,}\\[-0.5pt]
+     {\scriptsize Grundy $\le 3$, $\mathrm{mad}\le 3-\varepsilon$}};
+
+  \draw[black!75, dashed, semithick, rounded corners=3pt] (0.20, 2.60) rectangle (3.90, 4.36);
+  \node[fill=CopenB, fill opacity=0.90, text opacity=1, rounded corners=2pt, inner sep=2pt,
+        align=center, font=\scriptsize] at (2.05, 3.82)
+    {\textbf{Planar bipartite ($d \le 2$)}\\[1pt]open outside (i)--(v)};
+  \node[font=\scriptsize, text=CpriorEdge!85!black] at (2.34, 2.88) {e.g.\ trees, $H_\ell \in \mathrm{(iii)}$};
+  \node[font=\scriptsize, text=CpriorEdge!85!black] at (5.14, 2.88) {fans \cite{BJLPP14}};
+
+  \filldraw[fill=white, draw=black, thick] (0.42, 0.68) circle (3.0pt);
+  \node[anchor=west, font=\scriptsize, align=left, fill=CopenB, fill opacity=0.90, text opacity=1,
+        rounded corners=2pt, inner sep=1.8pt] at (0.60, 0.68)
+    {$J_\ell$ (girth $6$)\\[-1pt]outside (i)--(v); open};
+
+  \node[align=center, font=\scriptsize, text=black!88, fill=CopenB, fill opacity=0.90, text opacity=1,
+        rounded corners=2pt, inner sep=1.8pt] at (5.50, 0.68)
+    {Non-bipartite\\[-1pt]$2$-degenerate: open};
+\end{scope}
+
+\draw[->, >=Stealth, line width=1.8pt, black] (7.22, 3.03) -- (8.48, 3.03);
+\node[align=center, font=\scriptsize\bfseries] at (7.85, 3.68) {Thm.~\ref{thm:bip}\\Prop.~\ref{prop:lb}};
+
+\begin{scope}[shift={(8.80, 0.0)}]
+  \node[anchor=south, font=\footnotesize\bfseries] at (3.45, 6.14) {This paper};
+
+  \fill[CopenB, rounded corners=4pt] (0.00, 0.00) rectangle (6.90, 6.06);
+  \fill[pattern=north east lines, pattern color=black!18, rounded corners=4pt]
+    (0.00, 0.00) rectangle (6.90, 6.06);
+
+  \begin{scope}
+    \clip[rounded corners=4pt] (0.00, 0.00) rectangle (6.90, 6.06);
+    \fill[CprovFill] (0.00, 0.00) rectangle (4.10, 6.06);
+  \end{scope}
+
+  \begin{scope}
+    \clip (4.10, 0.00) rectangle (6.90, 6.06);
+    \fill[CpriorFill, rounded corners=7pt] (0.78, 1.32) rectangle (6.20, 3.16);
+    \draw[CpriorEdge, thick, rounded corners=7pt] (0.78, 1.32) rectangle (6.20, 3.16);
+  \end{scope}
+  \begin{scope}
+    \clip (0.00, 0.00) rectangle (4.10, 6.06);
+    \draw[CpriorEdge, densely dashed, thin, rounded corners=7pt] (0.78, 1.32) rectangle (6.20, 3.16);
+  \end{scope}
+
+  \draw[black!75, densely dashed, thick, rounded corners=4pt] (0.00, 0.00) rectangle (6.90, 6.06);
+  \draw[CprovEdge, line width=1.6pt]
+    (4.10, 6.06) -- (0.14, 6.06) arc[start angle=90, end angle=180, radius=0.14]
+    -- (0.00, 0.14) arc[start angle=180, end angle=270, radius=0.14]
+    -- (4.10, 0.00) -- cycle;
+
+  \node[anchor=north, font=\scriptsize\bfseries, text=CprovEdge!85!black] at (2.05, 5.96)
+    {All bipartite $2$-degenerate};
+  \node[anchor=north, font=\scriptsize\bfseries, fill=CopenB, fill opacity=0.88, text opacity=1, inner sep=1.5pt]
+    at (5.50, 5.96) {Non-bipartite};
+
+  \node[fill=white, fill opacity=0.94, text opacity=1, draw=CprovEdge, thick, rounded corners=2.5pt,
+        inner sep=3.2pt, align=center, font=\scriptsize] at (2.05, 5.00)
+    {\textbf{PROVED} (Thm.~\ref{thm:bip}):\\[-0.5pt]$\operatorname{diam}\mathcal{R}_4(G)\le 2n(n+1)$};
+  \node[fill=white, fill opacity=0.78, text opacity=1, rounded corners=2pt,
+        inner sep=2.5pt, align=center, font=\scriptsize] at (5.50, 5.00)
+    {\textbf{Still open}\\[-0.5pt]$O(n^3)$ \cite{BH22}};
+
+  \draw[CprovEdge, semithick, rounded corners=3pt, fill=Cprov!18] (0.20, 2.60) rectangle (3.90, 4.36);
+  \begin{scope}
+    \clip (0.20, 2.60) rectangle (3.90, 4.36);
+    \draw[CpriorEdge, densely dashed, thin, rounded corners=7pt] (0.78, 1.32) rectangle (6.20, 3.16);
+  \end{scope}
+  \node[align=center, font=\scriptsize] at (2.05, 3.84)
+    {\textbf{Planar bipartite ($d \le 2$)}\\[1pt]completes all planar\\[-1pt]bipartite \cite{Cer07,BH22}};
+
+  \filldraw[fill=Cprov, draw=black, thick] (1.06, 2.88) circle (2.6pt);
+  \node[anchor=west, font=\scriptsize] at (1.22, 2.88) {$H_\ell \in \mathrm{(iii)}$: $\Omega(n^2)$};
+
+  \node[align=center, font=\scriptsize, text=CprovEdge!85!black] at (2.44, 1.94)
+    {(i)--(v) subsumed\\[-1pt]on bipartite side};
+
+  \filldraw[fill=Cprov, draw=black, thick] (0.42, 0.68) circle (3.2pt);
+  \node[anchor=west, font=\scriptsize, align=left] at (0.64, 0.68)
+    {$J_\ell$ (girth $6$): $\Theta(n^2)$\\[-1pt]tight (Prop.~\ref{prop:lb})};
+
+  \node[align=center, font=\scriptsize] at (5.16, 2.24)
+    {non-bip.\\[-1pt]part of\\[-1pt](i)--(v)};
+  \node[align=center, font=\scriptsize, text=black!88, fill=CopenB, fill opacity=0.90, text opacity=1,
+        rounded corners=2pt, inner sep=1.8pt] at (5.50, 0.72)
+    {Odd cycles\\[-1pt]obstruct majorant\\[-1pt](Sec.~\ref{sec:bip}, Rem.~\ref{rem:triangle})};
+\end{scope}
+
+\end{tikzpicture}
+\endgroup

@@ -1,0 +1,76 @@
+\begingroup
+\definecolor{BgreenFill}{RGB}{216,244,222}
+\definecolor{BgreenEdge}{RGB}{20,115,52}
+\definecolor{BsideA}{RGB}{236,246,255}
+\definecolor{BsideB}{RGB}{255,246,232}
+\definecolor{BredFill}{RGB}{253,234,232}
+\definecolor{BredEdge}{RGB}{190,46,42}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\scriptsize,
+  vtx/.style={circle,draw=black,thick,fill=white,minimum size=6.2mm,inner sep=0pt,font=\scriptsize\bfseries},
+  vtxred/.style={circle,draw=BredEdge,very thick,fill=white,minimum size=6.2mm,inner sep=0pt,font=\scriptsize\bfseries}]
+
+\draw[BgreenEdge!70, thick, rounded corners=4pt, fill=BgreenFill!28] (0.00, 0.00) rectangle (8.00, 5.15);
+\node[anchor=west, font=\footnotesize\bfseries, text=BgreenEdge!85!black] at (0.16, 4.86)
+  {(a) Bipartite cone: $\mu$ exists (Lems.~\ref{lem:sides}--\ref{lem:twofacts})};
+
+\draw[blue!45!black!50, densely dashed, rounded corners=3pt, fill=BsideA] (0.20, 1.56) rectangle (3.14, 4.50);
+\node[anchor=north, font=\scriptsize\bfseries, text=blue!55!black] at (1.67, 4.44) {Side $S_0$ ($\ni s$)};
+\node[anchor=north, font=\tiny, align=center, text=black!80] at (1.67, 4.14)
+  {non-fixed ($v\ne s$):\\[-1pt]$(1,0),\,(2,0),\,(1,2)$};
+
+\draw[orange!65!black!55, densely dashed, rounded corners=3pt, fill=BsideB] (3.44, 1.56) rectangle (7.80, 4.50);
+\node[anchor=north, font=\scriptsize\bfseries, text=orange!65!black] at (5.62, 4.44) {Side $S_1$};
+\node[anchor=north, font=\tiny, align=center, text=black!80] at (5.62, 4.10)
+  {non-fixed: $(0,1),\,(0,2),\,(2,1)$};
+
+\node[vtx, draw=BgreenEdge, fill=BgreenFill!80] (v) at (1.67, 2.74) {$v$};
+\node[anchor=north, font=\tiny, align=center] at (1.67, 2.36) {$\alpha(v)=2$\\$L(v)=\{0,1,2,3\}$};
+
+\node[vtx] (u0) at (4.26, 3.32) {$u_0$};
+\node[anchor=west, font=\tiny, align=left] at (4.64, 3.32) {$\alpha(u_0)=0$\\if unfixed: leaver $\in S_1$};
+
+\node[vtx] (u1) at (4.26, 2.18) {$u_1$};
+\node[anchor=west, font=\tiny, align=left] at (4.64, 2.18) {$\alpha(u_1)=1$; if unfixed:\\$(1,0)$ or $(1,2) \in S_0$!};
+
+\draw[->, thick, black!85] (v) -- (u0);
+\draw[->, thick, black!85] (v) -- (u1);
+
+\node[fill=BgreenFill, draw=BgreenEdge, thick, rounded corners=3pt, inner sep=3.5pt, align=center, font=\scriptsize,
+      text width=7.20cm]
+  at (4.00, 0.78)
+  {Since $u_0, u_1 \in S_1$, \textbf{not both are unfixed} (Lem.~\ref{lem:twofacts}).\\
+   One is fixed on $0$ or $1$ ($\mu \le 1$), leaving $2$ or $3$ for $\mu(v)$.};
+
+\begin{scope}[shift={(8.28, 0.0)}]
+  \draw[BredEdge!75, thick, rounded corners=4pt, fill=BredFill!36] (0.00, 0.00) rectangle (7.17, 5.15);
+  \node[anchor=west, font=\footnotesize\bfseries, text=BredEdge!90!black] at (0.16, 4.86)
+    {(b) Triangle obstructs $\mu$ (Rem.~\ref{rem:triangle})};
+
+  \fill[BredEdge!14] (3.00, 3.20) -- (5.15, 3.92) -- (5.15, 2.38) -- cycle;
+
+  \node[vtx, fill=gray!16] (rs) at (1.05, 3.20) {$s$};
+  \node[vtxred] (ru1) at (3.00, 3.20) {$u_1$};
+  \node[vtxred] (ru2) at (5.15, 3.92) {$u_2$};
+  \node[vtxred] (ru3) at (5.15, 2.38) {$u_3$};
+
+  \draw[->, thick, black!80] (ru1) -- (rs);
+  \draw[->, very thick, BredEdge] (ru2) -- (ru1);
+  \draw[->, very thick, BredEdge] (ru3) -- (ru1);
+  \draw[->, very thick, BredEdge] (ru3) -- (ru2);
+
+  \node[anchor=north, font=\tiny, align=center] at (1.05, 2.82) {$(1,0)$\\$\mu(s)=1$};
+  \node[anchor=north, font=\tiny, align=center, text=BredEdge!85!black] at (2.82, 2.78) {$(0,1)$\\$\mu\ge 2$};
+  \node[anchor=west, font=\tiny, align=left, text=BredEdge!85!black] at (5.52, 3.92) {$(1,2)$\\$\mu\ge 2$};
+  \node[anchor=west, font=\tiny, align=left, text=BredEdge!85!black] at (5.52, 2.38) {$(2,0)$\\$\mu\ge 2$};
+
+  \node[font=\scriptsize\bfseries, text=BredEdge] at (4.42, 3.16) {$K_3$};
+
+  \node[fill=BredFill, draw=BredEdge, thick, rounded corners=3pt, inner sep=3.5pt, align=center, font=\scriptsize,
+        text width=6.45cm]
+    at (3.58, 0.78)
+    {Forced $\mu(u_1),\mu(u_2),\mu(u_3) \in \{2,3\}$ on $K_3$:\\
+     \textbf{impossible} (needs $3$ colours; Lem.~\ref{lem:twofacts}(b) fails at $u_3$).};
+\end{scope}
+
+\end{tikzpicture}
+\endgroup
