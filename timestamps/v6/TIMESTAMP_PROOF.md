@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 21:22:03 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `4366268146687b04bfb2129c580ffe4d07cff958d71160c9fc0ef59da7e2240c`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 21:22:02 UTC** (signed by DigiCert, serial `0x9067487B5669B0C566968872585BF27D`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 21:22 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980983 at 2026-12-20 21:32:39 UTC** (block hash `000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -125,8 +125,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `4366268146687b04bfb2129c580ffe4d07cff958d71160c9fc0ef59da7e2240c`) at **`2026-12-20 21:22:02 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf.tsr` certifies `Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf` (SHA-256 `f06eb24edefa96b9f6fa56cbd38b9555f1a6cc0b65195288cc213375aa486494`) at **`2026-12-20 21:22:02 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `4366268146687b04bfb2129c580ffe4d07cff958d71160c9fc0ef59da7e2240c`) — **Pending Bitcoin confirmation — submitted 2026-12-20 21:22 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf.ots` certifies `Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf` (SHA-256 `f06eb24edefa96b9f6fa56cbd38b9555f1a6cc0b65195288cc213375aa486494`) — **Pending Bitcoin confirmation — submitted 2026-12-20 21:22 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `4366268146687b04bfb2129c580ffe4d07cff958d71160c9fc0ef59da7e2240c`) — **Confirmed in Bitcoin block #980983 at `2026-12-20 21:32:39 UTC`** (block `000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c`).
+- **OpenTimestamps (`.ots`):** `Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf.ots` certifies `Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf` (SHA-256 `f06eb24edefa96b9f6fa56cbd38b9555f1a6cc0b65195288cc213375aa486494`) — **Confirmed in Bitcoin block #980983 at `2026-12-20 21:32:39 UTC`** (block `000000000000000000000e0d921a3c6f639acc2df20fd7a735a6fa901e28f19c`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25463702
