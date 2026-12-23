@@ -33,14 +33,16 @@
 
 \title{The Cereceda (2007) conjecture holds\\ for bipartite 2-degenerate graphs}
 \author{Dave Goel}
-\date{\small $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.23731060}{First version: October 23, 2026.}\textsuperscript{\normalfont 1}\quad This version: December 20, 2026.}
+\date{\small $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.23731060}{October 23, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/DHNZB.NZUKM}{mathpreprints.org/DHNZB.NZUKM}}
 
+\dimen\footins=9.2in
 \begin{document}
 \maketitle
 \thispagestyle{empty}
 \interfootnotelinepenalty=10000
 \skip\footins=7pt plus 6pt minus 3pt
-\enlargethispage{28pt}
+\enlargethispage{40pt}
+\vspace{-8pt}
 
 \begin{abstract}
 For a graph $G$ and a positive integer $k$, the $k$-recolouring graph $\Rk{k}(G)$ has the proper $k$-colourings of $G$ as
@@ -49,24 +51,33 @@ subgraphs has a vertex of degree at most $d$. The Cereceda (2007) conjecture sta
 the diameter of $\Rk{k}(G)$ is $O(n^2)$ for every $d$-degenerate graph $G$ on $n$ vertices. For $d = 2$, the conjecture was known to hold for $k \ge 5$ by a result of
 Cereceda; for $k = 4$, the best bound known for all $2$-degenerate graphs is $O(n^3)$, due to Bousquet and Heinrich. We prove that the diameter of $\Rk{4}(G)$ is at most $2n(n+1)$ for every
 bipartite $2$-degenerate graph $G$ on $n$ vertices, settling the conjecture for this class and, together with earlier results, completing it for all planar bipartite graphs. We also show that the order
-$n^2$ cannot be improved for this class, even at girth~$6$ (no cycle shorter than~$6$).\footnotemark[2] For the upper bound, we fix an ordering of the vertices in which each vertex has at most
+$n^2$ cannot be improved for this class, even at girth~$6$ (no cycle shorter than~$6$). For the upper bound, we fix an ordering of the vertices in which each vertex has at most
 two later neighbours. In $n$ stages, we transform any proper $4$-colouring into the
 colouring in which every vertex has the least colour not used by its later neighbours; stage~$t$ recolours only vertices among the first~$t$, each at most
-twice. The main results are verified in Lean.\footnotemark[3]
+twice.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.15pt,parsep=0pt]\raggedright
-\item \textbf{2026-10-30, 23:07 UTC} --- v4.24 / first public Zenodo release (first version dated October 23, 2026): \href{https://doi.org/10.5281/zenodo.23731060}{doi:10.5281/zenodo.23731060} (latest at \href{https://doi.org/10.5281/zenodo.23731059}{doi:10.5281/zenodo.23731059}).
-\item \textbf{2026-11-26, 13:03 UTC} --- v5.44: Zenodo \href{https://doi.org/10.5281/zenodo.24561111}{doi:10.5281/zenodo.24561111}.
-\item \textbf{2026-12-01, 21:49 UTC} --- v5.64: Zenodo \href{https://doi.org/10.5281/zenodo.24731490}{doi:10.5281/zenodo.24731490}.
-\item \textbf{2026-12-02, 03:57 UTC} --- v5.66: Zenodo \href{https://doi.org/10.5281/zenodo.24737253}{doi:10.5281/zenodo.24737253}.
-\item \textbf{2026-12-20, 21:09 UTC} --- v6 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and cited \texttt{v5.66} proof unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25463702}{doi:10.5281/zenodo.25463702} and GitHub \url{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v6}
-\end{itemize}}
-\footnotetext[2]{\raggedright Expanded version, with further results~\cite{G}: \url{https://hexagonmath.org/2611.00520}}
-\footnotetext[3]{\raggedright The main results are verified in Lean 4 using only Lean's three standard axioms, checked with lake comparator using nanoda 0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000142&version=1} for the two main results. Lean source: \url{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66/lean} Details: Theorem~1.2 and both lower bounds in Proposition~1.3 are unconditional and are registered on v5.46. The comparison on v5.66 covers 137 paper statements and two auxiliary results. Eleven paper statements use explicit inputs. The extension to larger palettes uses Cereceda's Theorem~5.22. The planar bipartite deduction also uses the degeneracy bound from Euler's formula and Theorems~1 and~2 of Bousquet and Heinrich.}
-\setcounter{footnote}{3}
+{\renewcommand{\footnotesize}{\fontsize{7.5}{8.8}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-10-30, 23:07 UTC} --- v4.24: \href{https://doi.org/10.5281/zenodo.23731060}{doi:10.5281/zenodo.23731060} (latest \href{https://doi.org/10.5281/zenodo.23731059}{23731059}) $\cdot$ \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v4.24}{GitHub v4.24}
+\item \textbf{2026-11-26, 13:03 UTC} --- v5.44: \href{https://doi.org/10.5281/zenodo.24561111}{doi:10.5281/zenodo.24561111} $\cdot$ \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.44}{GitHub v5.44}
+\item \textbf{2026-12-01, 21:49 UTC} --- v5.64: \href{https://doi.org/10.5281/zenodo.24731490}{doi:10.5281/zenodo.24731490} $\cdot$ \href{https://hexagonmath.org/2611.00260}{Hexagon 2611.00260}
+\item \textbf{2026-12-02, 03:57 UTC} --- v5.66: \href{https://doi.org/10.5281/zenodo.24737253}{doi:10.5281/zenodo.24737253} $\cdot$ \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66}{GitHub v5.66}
+\item \textbf{2026-12-20, 21:22 UTC} --- v6: \href{https://doi.org/10.5281/zenodo.25463702}{doi:10.5281/zenodo.25463702} $\cdot$ \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v6}{GitHub v6}
+\item \textbf{2026-12-23, 03:58 UTC} --- v7: \href{https://doi.org/10.5281/zenodo.25551190}{doi:10.5281/zenodo.25551190} $\cdot$ \href{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v7}{GitHub v7}
+\end{itemize}
+Expanded version, with further results~\cite{G}: \url{https://hexagonmath.org/2611.00520}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000142} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000142&version=1} registers 2 selected statements, covering Theorem~1.2 and both lower bounds in~Proposition~1.3, on tag \url{https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.46/lean} ). 128 of 139 checked statements are proved unconditionally (Theorem~1.2, both lower bounds in~Proposition~1.3, the supporting lemmas, propositions, remarks, and worked examples of~Sections~2--4, and two Lean-only formulation equivalences), and 11 (the larger-palette extensions, planar bipartite deductions, and~Remark~4.9 subclass inclusions) are proved from Cereceda's Theorem~5.22~\cite{Cer07}, Bousquet and Heinrich's Theorems~1 and~2~\cite{BH22}, Theorems~8 and~10 of Bonamy, Johnson, Lignos, Patel, and Paulusma~\cite{BJLPP14}, and Euler's degeneracy bound for planar bipartite graphs, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Two running-text assertions (the semi-false class membership of $H_\ell$ and the 13-move sequence for the 8-vertex example), open~Conjecture~1.1, and the companion expanded paper~\cite{G} are not formalized in Lean.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
+
+\begin{figure}[p]
+\centering
+\input{figures/R106_before_after}
+\input{figures/R106_caption}
+\end{figure}
 
 We prove the Cereceda (2007) conjecture for bipartite $2$-degenerate graphs. The conjecture concerns
 \emph{$d$-degenerate} graphs, in which every non-empty subgraph has a vertex of degree at most~$d$. It asserts that, for fixed $d$ and every number of colours $k \ge d+2$,
@@ -76,12 +87,6 @@ $k \ge 2d+1$ \cite[Thm.~5.22]{Cer07}, $(d,k)=(2,4)$ is the smallest open case of
 any proper $4$-colouring of a bipartite $2$-degenerate graph on $n$ vertices can be transformed into any other in this way by at most
 $2n(n+1)$ recolourings, and that the order $n^2$ of
 this bound cannot be improved, even at girth~$6$ (Figure~\ref{fig:R106-result}). Together with earlier results for forests ($d = 1$) \cite{Cer07} and for $k \ge 5$ (including $d = 3$) \cite{BH22}, this also completes Cereceda's conjecture for all planar bipartite graphs.
-
-\begin{figure}[p]
-\centering
-\input{figures/R106_before_after}
-\input{figures/R106_caption}
-\end{figure}
 
 \needspace{5\baselineskip}
 All graphs are finite and simple; the \emph{girth} of a graph is the length of a shortest cycle. For a graph $G$ on $n$ vertices and a positive integer $k$, the
@@ -884,7 +889,7 @@ Finally, on the quantitative side, the largest diameter $\rho(n)$ of $\Rk{4}(G)$
 
 \vspace{-4pt}
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \vspace{-4pt}
 \needspace{10\baselineskip}

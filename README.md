@@ -1,31 +1,26 @@
 # The Cereceda (2007) conjecture holds for bipartite 2-degenerate graphs
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Current Version (Focused Preprint):** v6 (December 20, 2026; Lean wording standardized, mathematics and cited `v5.66` proof unchanged; `lean/` and `comparator/` unchanged from `v5.66`)  
-**First Version:** October 23, 2026 (v4.24, October 30, 2026, 23:07 UTC; v5.44, November 26, 2026, 13:03 UTC; v5.64, December 1, 2026, 21:49 UTC; v5.66, December 2, 2026, 03:57 UTC)  
-**Preprint (Zenodo, latest version):** [https://doi.org/10.5281/zenodo.23731059](https://doi.org/10.5281/zenodo.23731059)  
-**Preprint (Zenodo, v6):** [https://doi.org/10.5281/zenodo.25463702](https://doi.org/10.5281/zenodo.25463702)  
-**Prior Zenodo Editions:** [v5.66](https://doi.org/10.5281/zenodo.24737253) · [v5.64](https://doi.org/10.5281/zenodo.24731490) · [v5.44](https://doi.org/10.5281/zenodo.24561111) · [v4.24](https://doi.org/10.5281/zenodo.23731060)  
-**Expanded Version (with further results):** [https://hexagonmath.org/2611.00520](https://hexagonmath.org/2611.00520) ([https://doi.org/10.5281/zenodo.23603237](https://doi.org/10.5281/zenodo.23603237))  
-**Lean 4 Formalization (tag `v5.66`, 139 checked targets):** [https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66/lean](https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66/lean)  
-**Palomar Registration (the two main results on tag `v5.46`):** [https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000142&version=1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000142&version=1)  
-**Cryptographic Timestamps:** [https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/main/timestamps](https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/main/timestamps)
+**Version:** v7  
+**Permanent record:** https://mathpreprints.org/DHNZB.NZUKM  
+**Preprint (Zenodo, v7):** https://doi.org/10.5281/zenodo.25551190  
+**Hexagon Math:** https://hexagonmath.org/2611.00260  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.23731059  
+**Expanded Version (with further results):** https://hexagonmath.org/2611.00520 (https://doi.org/10.5281/zenodo.23603237)  
+**Cryptographic Timestamps:** https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/main/timestamps
 
 ## Summary
 
 For a graph G and a positive integer k, the k-recolouring graph R_k(G) has the proper k-colourings of G as vertices, two of them adjacent when they differ at exactly one vertex. The Cereceda (2007) conjecture states that for fixed d and k >= d + 2, the diameter of R_k(G) is O(n^2) for every d-degenerate graph G on n vertices. We prove that the diameter of R_4(G) is at most 2n(n + 1) for every bipartite 2-degenerate graph G on n vertices, settling the conjecture for this class and, together with earlier results, completing it for all planar bipartite graphs. We also show that the order n^2 cannot be improved for this class, even at girth 6.
 
-## Lean 4 Formalization
+## Lean 4 Verification
 
-The main results are verified in Lean 4 using only Lean's three standard axioms, checked with `lake comparator` using `nanoda 0.4.32`, and registered on Palomar at [PALOMAR-2026-11-29-000142 (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000142&version=1) for the two main results.
-
-- **Lean source (tag `v5.66`):** [tree/v5.66/lean](https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66/lean)
-- **Scope details:** Theorem 1.2 and both lower bounds in Proposition 1.3 are unconditional and are registered on tag `v5.46`. The standalone `lake comparator` comparison on tag `v5.66` covers 137 paper statements and two auxiliary results; eleven paper statements use explicit inputs: the extension to larger palettes uses Cereceda's Theorem 5.22, and the planar bipartite deduction also uses the degeneracy bound from Euler's formula and Theorems 1 and 2 of Bousquet and Heinrich.
+Lean 4 source: https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.66/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-29-000142` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000142&version=1 registers 2 selected statements, covering Theorem 1.2 and both lower bounds in Proposition 1.3, on tag https://github.com/david44hello/paper_cereceda-2007-conjecture-bipartite-2-degenerate/tree/v5.46/lean ). 128 of 139 checked statements are proved unconditionally (Theorem 1.2, both lower bounds in Proposition 1.3, the supporting lemmas, propositions, remarks, and worked examples of Sections 2–4, and two Lean-only formulation equivalences), and 11 (the larger-palette extensions, planar bipartite deductions, and Remark 4.9 subclass inclusions) are proved from Cereceda's Theorem 5.22, Bousquet and Heinrich's Theorems 1 and 2, Theorems 8 and 10 of Bonamy, Johnson, Lignos, Patel, and Paulusma, and Euler's degeneracy bound for planar bipartite graphs, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Two running-text assertions (the semi-false class membership of H_l and the 13-move sequence for the 8-vertex example), open Conjecture 1.1, and the companion expanded paper are not formalized in Lean.
 
 ## Contents
 
-- `paper/Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.pdf` — Focused preprint (v6, 20 pages; mathematics unchanged from v5.66).
-- `paper/Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v6.tex` and `paper/figures/` — Complete LaTeX source and TikZ figures.
+- `paper/Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v7.pdf` — Focused preprint (v7, 20 pages; mathematics unchanged from v5.66).
+- `paper/Goel_Cereceda_2007_conjecture_bipartite_2-degenerate_v7.tex` and `paper/figures/` — Complete LaTeX source and TikZ figures.
 - `lean/` — Lean 4 formalization (unchanged from tag `v5.66`; see `lean/README.md` for details and verification instructions).
 - `comparator/` — Independent Lean challenge statements and comparator configuration checking `lean/` (unchanged from tag `v5.66`).
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
